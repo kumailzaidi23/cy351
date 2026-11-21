@@ -1,0 +1,26 @@
+node_modules/
+dist/
+build/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+data/uploads/
+pgdata/
+
+# Private submission material — never pushed
+docs/
+scope-pack/
+*ScopePack*
+*scope-pack*
+AI-USE.md
+*AI-USE*
+*ai-use*
+CONTRIBUTIONS.md
+*.pdf
+*.docx
