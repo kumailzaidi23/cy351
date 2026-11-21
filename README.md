@@ -1,4 +1,4 @@
-# KhaataPay — CY-351 Web Application Security Semester Project (Fall 2026)
+# finora  — CY-351 Web Application Security Semester Project (Fall 2026)
 
 Peer-to-peer digital wallet and merchant settlement platform, built twice:
 
