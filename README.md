@@ -43,7 +43,7 @@ Phase 2 adds KYC file upload, payment links, payouts, refunds, vouchers, dispute
 | Primary store | PostgreSQL 16 — users, wallets, ledger, transfers, merchant profiles, audit logs |
 | Ephemeral store | Redis 7 — transfer OTPs |
 | Lab mail | Mailpit — catches OTP e-mails locally |
-| Orchestration | Docker Compose |
+| Orchestration | Docker Compose; one-shot migration job plus five runtime services |
 
 ## Run locally
 
@@ -58,7 +58,7 @@ Copy-Item .env.example .env
 docker compose up --build
 ```
 
-First startup applies the committed migration and idempotently loads the seed. Open:
+First startup runs the non-exposed migration job, then the API idempotently loads the seed. Open:
 
 | Surface | URL |
 |---|---|
