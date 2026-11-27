@@ -1,0 +1,52 @@
+import { useState, type FormEvent } from 'react';
+import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { api } from '../api';
+import { useAuth } from '../auth';
+
+export function LoginPage() {
+  const { user, reload } = useAuth();
+  const navigate = useNavigate();
+  const [identifier, setIdentifier] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+
+  if (user) return <Navigate to="/" replace />;
+
+  async function submit(e: FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      await api('/auth/login', { method: 'POST', json: { identifier, password } });
+      await reload();
+      navigate('/');
+    } catch (err) {
+      setError((err as Error).message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <div className="auth-card">
+      <h1>KhaataPay</h1>
+      <p className="muted">Sign in with your mobile number or e-mail.</p>
+      <form onSubmit={submit}>
+        <label>
+          Mobile number or e-mail
+          <input value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="03001234567" required />
+        </label>
+        <label>
+          Password
+          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+        </label>
+        {error && <p className="error">{error}</p>}
+        <button disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
+      </form>
+      <p className="muted">
+        New to KhaataPay? <Link to="/register">Open a wallet</Link>
+      </p>
+    </div>
+  );
+}
