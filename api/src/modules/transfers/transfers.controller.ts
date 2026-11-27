@@ -1,0 +1,160 @@
+import { randomInt } from 'node:crypto';
+import { Router } from 'express';
+import { Prisma } from '@prisma/client';
+import { z } from 'zod';
+import { prisma } from '../../db';
+import { config } from '../../config';
+import { otpKey, redis } from '../../redis';
+import { sendMail } from '../../mailer';
+import { audit } from '../../lib/audit';
+import { HttpError, badRequest, forbidden, idParam, notFound } from '../../lib/http';
+import { settleTransfer } from './settle.service';
+
+export const transfersRouter = Router();
+
+const partySelect = { select: { id: true, userId: true, user: { select: { fullName: true, phone: true } } } } as const;
+
+const createSchema = z.object({
+  recipientPhone: z.string().regex(/^03\d{9}$/),
+  amount: z.coerce
+    .number()
+    .positive()
+    .max(10_000_000)
+    .refine((n) => Math.abs(Math.round(n * 100) - n * 100) < 1e-6, 'At most two decimal places'),
+  memo: z.string().trim().max(280).optional(),
+});
+
+/** Sum of today's outgoing transfers that have consumed (or will consume) the daily limit. */
+async function spentToday(walletId: number): Promise<Prisma.Decimal> {
+  const start = new Date();
+  start.setHours(0, 0, 0, 0);
+  const agg = await prisma.transfer.aggregate({
+    where: { senderWalletId: walletId, createdAt: { gte: start }, status: { in: ['SETTLED', 'PENDING_REVIEW', 'APPROVED'] } },
+    _sum: { amount: true },
+  });
+  return agg._sum.amount ?? new Prisma.Decimal(0);
+}
+
+transfersRouter.post('/transfers', async (req, res) => {
+  const body = createSchema.parse(req.body);
+  const amount = new Prisma.Decimal(body.amount.toFixed(2));
+
+  const sender = await prisma.user.findUnique({ where: { id: req.user!.id }, include: { wallet: true } });
+  if (!sender?.wallet) throw notFound('Wallet not found');
+  if (sender.status === 'FROZEN') throw forbidden('Account is frozen');
+
+  const recipient = await prisma.user.findUnique({ where: { phone: body.recipientPhone }, include: { wallet: true } });
+  if (!recipient?.wallet) throw notFound('No KhaataPay account for this number');
+  if (recipient.id === sender.id) throw badRequest('Cannot send money to yourself');
+  if (recipient.status === 'FROZEN') throw badRequest('Recipient account cannot receive funds');
+
+  const used = await spentToday(sender.wallet.id);
+  if (used.plus(amount).greaterThan(sender.dailyLimit)) {
+    throw new HttpError(422, `Daily limit of PKR ${sender.dailyLimit.toFixed(2)} exceeded`);
+  }
+  if (sender.wallet.balance.lessThan(amount)) throw new HttpError(422, 'Insufficient balance');
+
+  const transfer = await prisma.transfer.create({
+    data: {
+      senderWalletId: sender.wallet.id,
+      recipientWalletId: recipient.wallet.id,
+      amount,
+      memo: body.memo,
+      status: 'PENDING_OTP',
+    },
+  });
+
+  const otp = randomInt(0, 10_000).toString().padStart(4, '0');
+  await redis.set(otpKey(transfer.id), otp, 'EX', config.otpTtlSeconds);
+  try {
+    await sendMail(
+      sender.email,
+      `KhaataPay OTP for transfer #${transfer.id}`,
+      `Your one-time code to send PKR ${amount.toFixed(2)} to ${recipient.fullName} is ${otp}. It expires in 5 minutes.`,
+    );
+  } catch (err) {
+    console.error('OTP mail failed', err);
+    throw new HttpError(502, 'Could not deliver OTP');
+  }
+  await audit(req, 'TRANSFER_INITIATED', {
+    targetType: 'transfer',
+    targetId: transfer.id,
+    metadata: { amount: amount.toFixed(2), recipientId: recipient.id },
+  });
+
+  res.status(201).json({ transfer, recipient: { fullName: recipient.fullName }, otpSentTo: sender.email });
+});
+
+/** Loads a transfer the caller sent. Used by state-changing routes. */
+async function ownSentTransfer(id: number, userId: number) {
+  const t = await prisma.transfer.findUnique({ where: { id }, include: { senderWallet: true } });
+  if (!t) throw notFound('Transfer not found');
+  if (t.senderWallet.userId !== userId) throw notFound('Transfer not found');
+  return t;
+}
+
+const confirmSchema = z.object({ otp: z.string().regex(/^\d{4}$/, 'OTP is 4 digits') });
+
+// VULN: V04 — 4-digit OTP (10 000 values) with a 5-minute TTL and no attempt counter, lockout or
+// rate limit; the whole space can be enumerated within the TTL.
+transfersRouter.post('/transfers/:id/confirm', async (req, res) => {
+  const id = idParam(req);
+  const { otp } = confirmSchema.parse(req.body);
+  const t = await ownSentTransfer(id, req.user!.id);
+  if (t.status !== 'PENDING_OTP') throw new HttpError(409, `Transfer is ${t.status}`);
+
+  const expected = await redis.get(otpKey(id));
+  if (!expected) throw new HttpError(410, 'OTP expired. Start a new transfer.');
+  if (otp !== expected) {
+    await audit(req, 'TRANSFER_OTP_FAILED', { targetType: 'transfer', targetId: id });
+    throw badRequest('Incorrect OTP');
+  }
+
+  if (t.amount.greaterThan(config.reviewThreshold)) {
+    const held = await prisma.transfer.update({ where: { id }, data: { status: 'PENDING_REVIEW' } });
+    await redis.del(otpKey(id));
+    await audit(req, 'TRANSFER_HELD_FOR_REVIEW', { targetType: 'transfer', targetId: id, metadata: { amount: t.amount.toFixed(2) } });
+    res.json({ transfer: held });
+    return;
+  }
+
+  const settled = await settleTransfer(id);
+  await redis.del(otpKey(id));
+  await audit(req, 'TRANSFER_SETTLED', { targetType: 'transfer', targetId: id, metadata: { amount: t.amount.toFixed(2) } });
+  res.json({ transfer: settled });
+});
+
+transfersRouter.post('/transfers/:id/cancel', async (req, res) => {
+  const id = idParam(req);
+  const t = await ownSentTransfer(id, req.user!.id);
+  if (t.status !== 'PENDING_OTP') throw new HttpError(409, `Transfer is ${t.status}`);
+  const cancelled = await prisma.transfer.update({ where: { id }, data: { status: 'CANCELLED' } });
+  await redis.del(otpKey(id));
+  await audit(req, 'TRANSFER_CANCELLED', { targetType: 'transfer', targetId: id });
+  res.json({ transfer: cancelled });
+});
+
+transfersRouter.get('/transfers', async (req, res) => {
+  const wallet = await prisma.wallet.findUnique({ where: { userId: req.user!.id } });
+  if (!wallet) throw notFound('Wallet not found');
+  const transfers = await prisma.transfer.findMany({
+    where: { OR: [{ senderWalletId: wallet.id }, { recipientWalletId: wallet.id }] },
+    orderBy: { createdAt: 'desc' },
+    take: 50,
+    include: { senderWallet: partySelect, recipientWallet: partySelect },
+  });
+  res.json({ transfers });
+});
+
+transfersRouter.get('/transfers/:id', async (req, res) => {
+  const id = idParam(req);
+  const t = await prisma.transfer.findUnique({
+    where: { id },
+    include: { senderWallet: partySelect, recipientWallet: partySelect },
+  });
+  // Ownership enforced here (contrast with GET /transactions/:id, V05).
+  if (!t || (t.senderWallet.userId !== req.user!.id && t.recipientWallet.userId !== req.user!.id)) {
+    throw notFound('Transfer not found');
+  }
+  res.json({ transfer: t });
+});

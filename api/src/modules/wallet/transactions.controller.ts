@@ -1,0 +1,49 @@
+import { Router } from 'express';
+import { z } from 'zod';
+import { prisma } from '../../db';
+import { idParam, notFound } from '../../lib/http';
+import { searchStatement } from './search.repo';
+
+export const walletRouter = Router();
+
+async function myWallet(userId: number) {
+  const wallet = await prisma.wallet.findUnique({ where: { userId } });
+  if (!wallet) throw notFound('Wallet not found');
+  return wallet;
+}
+
+walletRouter.get('/wallets/me', async (req, res) => {
+  const wallet = await myWallet(req.user!.id);
+  res.json({ wallet: { id: wallet.id, currency: wallet.currency, balance: wallet.balance } });
+});
+
+const searchSchema = z.object({
+  q: z.string().max(200).optional(),
+  sort: z.string().max(200).optional(),
+  dir: z.string().max(200).optional(),
+  page: z.coerce.number().int().min(1).max(1000).default(1),
+});
+
+walletRouter.get('/transactions', async (req, res) => {
+  const query = searchSchema.parse(req.query);
+  const wallet = await myWallet(req.user!.id);
+  const rows = await searchStatement({ walletId: wallet.id, ...query, pageSize: 20 });
+  res.json({ page: query.page, transactions: rows });
+});
+
+// Transaction receipt, linked from statements and from e-mail notifications.
+walletRouter.get('/transactions/:id', async (req, res) => {
+  const id = idParam(req);
+  // VULN: V05 — BOLA. Looked up by sequential transfer id only; the caller is never checked
+  // against the sender or recipient wallet, so any user can read any transfer receipt.
+  const transfer = await prisma.transfer.findUnique({
+    where: { id },
+    include: {
+      senderWallet: { select: { id: true, user: { select: { id: true, fullName: true, phone: true } } } },
+      recipientWallet: { select: { id: true, user: { select: { id: true, fullName: true, phone: true } } } },
+      entries: { select: { id: true, walletId: true, direction: true, amount: true, balanceAfter: true, createdAt: true } },
+    },
+  });
+  if (!transfer) throw notFound('Transaction not found');
+  res.json({ transaction: transfer });
+});
