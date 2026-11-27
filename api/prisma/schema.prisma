@@ -1,0 +1,151 @@
+// KhaataPay data model (Phase 1 skeleton).
+// Tables and columns use snake_case in PostgreSQL; models use camelCase in TypeScript.
+
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  customer
+  merchant
+  compliance
+  admin
+}
+
+enum UserStatus {
+  ACTIVE
+  PENDING_KYC
+  FROZEN
+}
+
+enum TransferStatus {
+  INITIATED
+  PENDING_OTP
+  PENDING_REVIEW
+  APPROVED
+  SETTLED
+  CANCELLED
+  REJECTED
+  DISPUTED
+  REVERSED
+}
+
+enum EntryDirection {
+  DEBIT
+  CREDIT
+}
+
+model User {
+  id           Int        @id @default(autoincrement())
+  fullName     String     @map("full_name")
+  phone        String     @unique
+  email        String     @unique
+  cnic         String     @unique
+  passwordHash String     @map("password_hash")
+  role         Role       @default(customer)
+  status       UserStatus @default(PENDING_KYC)
+  // KYC tier 0-2 drives the per-day transfer limit.
+  kycTier      Int        @default(0) @map("kyc_tier")
+  dailyLimit   Decimal    @default(25000) @map("daily_limit") @db.Decimal(14, 2)
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  wallet    Wallet?
+  merchant  MerchantProfile?
+  auditLogs AuditLog[]       @relation("AuditActor")
+
+  @@map("users")
+}
+
+model Wallet {
+  id        Int      @id @default(autoincrement())
+  userId    Int      @unique @map("user_id")
+  currency  String   @default("PKR") @db.VarChar(3)
+  // Cached running balance, maintained together with ledger_entries.
+  balance   Decimal  @default(0) @db.Decimal(14, 2)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  user              User          @relation(fields: [userId], references: [id])
+  entries           LedgerEntry[]
+  sentTransfers     Transfer[]    @relation("SenderWallet")
+  receivedTransfers Transfer[]    @relation("RecipientWallet")
+
+  @@map("wallets")
+}
+
+model MerchantProfile {
+  id           Int      @id @default(autoincrement())
+  userId       Int      @unique @map("user_id")
+  businessName String   @map("business_name")
+  payoutIban   String?  @map("payout_iban")
+  websiteUrl   String?  @map("website_url")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("merchant_profiles")
+}
+
+model Transfer {
+  id                Int            @id @default(autoincrement())
+  senderWalletId    Int            @map("sender_wallet_id")
+  recipientWalletId Int            @map("recipient_wallet_id")
+  amount            Decimal        @db.Decimal(14, 2)
+  memo              String?        @db.VarChar(280)
+  status            TransferStatus @default(INITIATED)
+  reviewedById      Int?           @map("reviewed_by_id")
+  reviewReason      String?        @map("review_reason")
+  createdAt         DateTime       @default(now()) @map("created_at")
+  settledAt         DateTime?      @map("settled_at")
+
+  senderWallet    Wallet        @relation("SenderWallet", fields: [senderWalletId], references: [id])
+  recipientWallet Wallet        @relation("RecipientWallet", fields: [recipientWalletId], references: [id])
+  entries         LedgerEntry[]
+
+  @@index([senderWalletId])
+  @@index([recipientWalletId])
+  @@index([status])
+  @@map("transfers")
+}
+
+// Double-entry ledger: every settled transfer writes one DEBIT and one CREDIT row.
+model LedgerEntry {
+  id           Int            @id @default(autoincrement())
+  walletId     Int            @map("wallet_id")
+  transferId   Int?           @map("transfer_id")
+  direction    EntryDirection
+  amount       Decimal        @db.Decimal(14, 2)
+  balanceAfter Decimal        @map("balance_after") @db.Decimal(14, 2)
+  description  String
+  createdAt    DateTime       @default(now()) @map("created_at")
+
+  wallet   Wallet    @relation(fields: [walletId], references: [id])
+  transfer Transfer? @relation(fields: [transferId], references: [id])
+
+  @@index([walletId, createdAt])
+  @@map("ledger_entries")
+}
+
+model AuditLog {
+  id         Int      @id @default(autoincrement())
+  actorId    Int?     @map("actor_id")
+  action     String
+  targetType String?  @map("target_type")
+  targetId   String?  @map("target_id")
+  ip         String?
+  userAgent  String?  @map("user_agent")
+  metadata   Json?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  actor User? @relation("AuditActor", fields: [actorId], references: [id])
+
+  @@index([actorId, createdAt])
+  @@index([action])
+  @@map("audit_logs")
+}
