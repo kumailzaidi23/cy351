@@ -131,7 +131,7 @@ transfersRouter.post('/transfers/:id/confirm', async (req, res) => {
     return;
   }
 
-  const settled = await settleTransfer(id);
+  const settled = await settleTransfer(id, 'PENDING_OTP');
   await redis.del(otpKey(id));
   await audit(req, 'TRANSFER_SETTLED', { targetType: 'transfer', targetId: id, metadata: { amount: t.amount.toFixed(2) } });
   res.json({ transfer: settled });
