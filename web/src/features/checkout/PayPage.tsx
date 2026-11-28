@@ -10,6 +10,18 @@ interface LinkInfo {
   merchant: { businessName: string; websiteUrl: string | null };
 }
 
+/** Returns the URL only when it is http(s) and on the merchant's registered origin. */
+function safeReturnUrl(raw: string | null, merchantSite: string | null): string | null {
+  if (!raw || !merchantSite) return null;
+  try {
+    const url = new URL(raw);
+    const allowed = new URL(merchantSite).origin;
+    return (url.protocol === 'https:' || url.protocol === 'http:') && url.origin === allowed ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Hosted checkout page opened from a merchant's payment link: /pay/:code?return=<url> */
 export function PayPage() {
   const { code } = useParams();
@@ -29,13 +41,12 @@ export function PayPage() {
     try {
       const r = await api<{ cashback: string | null }>(`/checkout/${code}/pay`, { method: 'POST', json: { voucherCode: voucher || undefined } });
       setDone(r.cashback ? `Paid. Cashback ${pkr(r.cashback)} added to your wallet.` : 'Paid.');
-      const returnUrl = params.get('return');
-      if (returnUrl) {
-        // VULN: V12 — DOM-based XSS / open redirect. The return URL from the query string is
-        // assigned to location.href without checking its scheme or origin, so a crafted link
-        // with return=javascript:... runs script in the Finora origin after payment.
+      // Fix for V12: follow ?return= only if it parses as an http(s) URL on the merchant's
+      // registered website origin. javascript:, data: and foreign sites are ignored.
+      const target = safeReturnUrl(params.get('return'), link?.merchant.websiteUrl ?? null);
+      if (target) {
         setTimeout(() => {
-          window.location.href = returnUrl;
+          window.location.assign(target);
         }, 1200);
       }
     } catch (err) {
