@@ -45,7 +45,7 @@ Peer-to-peer PKR wallet and merchant settlement platform built in two states:
 
 Prerequisite: Docker Desktop with Compose.
 
-Use current Chrome, Edge or Firefox. The local lab uses `Secure; SameSite=None` session cookies for the planned cross-site checkout flow; Safari/WebKit may reject those cookies on plain HTTP localhost.
+Use current Chrome, Edge or Firefox. The local lab uses `Secure; SameSite=None` session cookies for the planned cross-site checkout flow; Safari/WebKit may reject those cookies on plain HTTP localhost. The cross-site browser proofs (C3, V14) need third-party cookies allowed, which is Chrome's default; a profile set to block third-party cookies stops them for reasons unrelated to the app.
 
 ```powershell
 cd D:\cy351
