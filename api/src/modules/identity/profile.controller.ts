@@ -13,16 +13,28 @@ profileRouter.get('/me', async (req, res) => {
   res.json({ user: publicUser(user) });
 });
 
+// Only these fields are user-editable (fix for V08). `.strict()` rejects anything else, so
+// kycTier, dailyLimit, status and role can only change through compliance or admin routes.
+const profileSchema = z
+  .object({
+    fullName: z.string().trim().min(3).max(80),
+    email: z.string().trim().toLowerCase().email(),
+  })
+  .partial()
+  .strict();
+
 profileRouter.patch('/me', async (req, res) => {
-  if (!req.body || typeof req.body !== 'object' || Array.isArray(req.body)) throw badRequest('JSON object expected');
-  // VULN: V08 — mass assignment. The SPA only sends { fullName, email }, but the whole body is
-  // handed to Prisma, so kycTier, dailyLimit, status or role can be set by the account owner.
+  const data = profileSchema.parse(req.body);
+  if (data.email) {
+    const taken = await prisma.user.findFirst({ where: { email: data.email, NOT: { id: req.user!.id } }, select: { id: true } });
+    if (taken) throw badRequest('This e-mail is already in use');
+  }
   const user = await prisma.user.update({
     where: { id: req.user!.id },
-    data: req.body,
+    data,
     include: { wallet: true },
   });
-  await audit(req, 'PROFILE_UPDATED', { targetType: 'user', targetId: user.id, metadata: { fields: Object.keys(req.body) } });
+  await audit(req, 'PROFILE_UPDATED', { targetType: 'user', targetId: user.id, metadata: { fields: Object.keys(data) } });
   res.json({ user: publicUser(user) });
 });
 
