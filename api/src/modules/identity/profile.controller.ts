@@ -4,6 +4,7 @@ import { prisma } from '../../db';
 import { audit } from '../../lib/audit';
 import { badRequest, notFound } from '../../lib/http';
 import { publicUser } from '../../lib/serialize';
+import { hit } from '../../lib/ratelimit';
 
 export const profileRouter = Router();
 
@@ -53,9 +54,11 @@ const lookupSchema = z.object({ phone: z.string().regex(/^03\d{9}$/) });
 // Used by "Send money" to show the recipient's name before the sender confirms.
 profileRouter.get('/users/lookup', async (req, res) => {
   const { phone } = lookupSchema.parse(req.query);
-  // VULN: V09 — excessive data exposure. The full user row (CNIC, e-mail, KYC tier, status,
-  // password hash) is returned although the UI only displays fullName. Not rate limited.
-  const user = await prisma.user.findUnique({ where: { phone } });
-  if (!user) throw notFound('No Finora account for this number');
-  res.json({ user });
+  // Fix for V09: select only what the confirm screen shows, masked; 30 lookups per user per hour
+  // so the endpoint cannot be used to walk phone-number ranges.
+  await hit(`lookup:user:${req.user!.id}`, 30, 3600, 'Too many lookups. Try again later.');
+  const user = await prisma.user.findUnique({ where: { phone }, select: { fullName: true, status: true } });
+  if (!user || user.status === 'FROZEN') throw notFound('No Finora account for this number');
+  const [first, ...rest] = user.fullName.split(' ');
+  res.json({ user: { fullName: [first, ...rest.map((w) => `${w[0]}.`)].join(' ') } });
 });
