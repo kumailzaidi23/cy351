@@ -31,6 +31,20 @@ walletRouter.get('/transactions', async (req, res) => {
   res.json({ page: query.page, transactions: rows });
 });
 
+// Statement download for the last 90 days (CSV opens in Excel / Google Sheets).
+walletRouter.get('/transactions/export.csv', async (req, res) => {
+  const wallet = await myWallet(req.user!.id);
+  const since = new Date(Date.now() - 90 * 86_400_000);
+  const rows = await prisma.ledgerEntry.findMany({ where: { walletId: wallet.id, createdAt: { gte: since } }, orderBy: { createdAt: 'asc' } });
+  const cell = (v: string) => `"${v.replace(/"/g, '""')}"`;
+  const lines = ['Date,Description,Debit,Credit,Balance'];
+  for (const r of rows) {
+    const amt = r.amount.toFixed(2);
+    lines.push([r.createdAt.toISOString(), cell(r.description), r.direction === 'DEBIT' ? amt : '', r.direction === 'CREDIT' ? amt : '', r.balanceAfter.toFixed(2)].join(','));
+  }
+  res.type('text/csv').attachment(`finora-statement-${wallet.id}.csv`).send(lines.join('\n') + '\n');
+});
+
 // Transaction receipt, linked from statements and from e-mail notifications.
 walletRouter.get('/transactions/:id', async (req, res) => {
   const id = idParam(req);

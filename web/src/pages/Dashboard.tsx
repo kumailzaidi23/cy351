@@ -65,7 +65,7 @@ export function DashboardPage() {
         </div>
       </div>
 
-      <h2>Statement</h2>
+      <h2>Statement <a className="muted" href="/api/v1/transactions/export.csv">Download CSV (90 days)</a></h2>
       <form className="toolbar" onSubmit={search}>
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, memo or description" />
         <select value={sort} onChange={(e) => setSort(e.target.value)}>
