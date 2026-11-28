@@ -19,8 +19,22 @@ export async function settleTransfer(transferId: number) {
   });
   if (!t) throw notFound('Transfer not found');
 
-  const sender = await prisma.wallet.findUniqueOrThrow({ where: { id: t.senderWalletId } });
+  const sender = await prisma.wallet.findUniqueOrThrow({ where: { id: t.senderWalletId }, include: { user: true } });
   if (sender.balance.lessThan(t.amount)) throw new HttpError(422, 'Insufficient balance');
+
+  // Settlement-time re-checks: either party may have been frozen, or the sender may have used
+  // up the daily limit, since the transfer was created.
+  const recipient = await prisma.user.findFirstOrThrow({ where: { wallet: { id: t.recipientWalletId } } });
+  if (sender.user.status === 'FROZEN' || recipient.status === 'FROZEN') throw new HttpError(422, 'Account is frozen');
+  const dayStart = new Date();
+  dayStart.setHours(0, 0, 0, 0);
+  const spent = await prisma.transfer.aggregate({
+    where: { senderWalletId: t.senderWalletId, kind: 'P2P', status: 'SETTLED', settledAt: { gte: dayStart } },
+    _sum: { amount: true },
+  });
+  if ((spent._sum.amount ?? t.amount.mul(0)).plus(t.amount).greaterThan(sender.user.dailyLimit)) {
+    throw new HttpError(422, 'Daily limit reached');
+  }
 
   const debited = await prisma.wallet.update({
     where: { id: t.senderWalletId },

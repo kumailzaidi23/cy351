@@ -9,6 +9,7 @@ import { sendMail } from '../../mailer';
 import { audit } from '../../lib/audit';
 import { HttpError, badRequest, forbidden, idParam, notFound } from '../../lib/http';
 import { settleTransfer } from './settle.service';
+import { needsReview } from './limits';
 
 export const transfersRouter = Router();
 
@@ -110,7 +111,7 @@ transfersRouter.post('/transfers/:id/confirm', async (req, res) => {
     throw badRequest('Incorrect OTP');
   }
 
-  if (t.amount.greaterThan(config.reviewThreshold)) {
+  if (needsReview(t.amount)) {
     const held = await prisma.transfer.update({ where: { id }, data: { status: 'PENDING_REVIEW' } });
     await redis.del(otpKey(id));
     await audit(req, 'TRANSFER_HELD_FOR_REVIEW', { targetType: 'transfer', targetId: id, metadata: { amount: t.amount.toFixed(2) } });
@@ -132,6 +133,19 @@ transfersRouter.post('/transfers/:id/cancel', async (req, res) => {
   await redis.del(otpKey(id));
   await audit(req, 'TRANSFER_CANCELLED', { targetType: 'transfer', targetId: id });
   res.json({ transfer: cancelled });
+});
+
+const disputeSchema = z.object({ reason: z.string().trim().min(5).max(500) });
+
+// Sender reports a settled P2P transfer (wrong number, fraud). Compliance may then reverse it.
+transfersRouter.post('/transfers/:id/dispute', async (req, res) => {
+  const id = idParam(req);
+  const { reason } = disputeSchema.parse(req.body);
+  const t = await ownSentTransfer(id, req.user!.id);
+  if (t.status !== 'SETTLED' || t.kind !== 'P2P') throw new HttpError(409, 'Only settled transfers can be disputed');
+  const disputed = await prisma.transfer.update({ where: { id }, data: { status: 'DISPUTED', disputeReason: reason } });
+  await audit(req, 'TRANSFER_DISPUTED', { targetType: 'transfer', targetId: id, metadata: { reason } });
+  res.json({ transfer: disputed });
 });
 
 transfersRouter.get('/transfers', async (req, res) => {

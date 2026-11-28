@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { api, pkr } from '../api';
+import { useAuth } from '../auth';
 
 interface Party {
-  user: { fullName: string; phone: string };
+  user: { id: number; fullName: string; phone: string };
 }
 
 interface Transaction {
@@ -21,6 +22,20 @@ export function ReceiptPage() {
   const { id } = useParams();
   const [tx, setTx] = useState<Transaction>();
   const [error, setError] = useState('');
+  const { user } = useAuth();
+  const [msg, setMsg] = useState('');
+
+  async function dispute() {
+    const reason = prompt('Why are you disputing this transfer? (e.g. sent to the wrong number)');
+    if (!reason) return;
+    try {
+      const r = await api<{ transfer: { status: string } }>(`/transfers/${id}/dispute`, { method: 'POST', json: { reason } });
+      setTx((old) => old && { ...old, status: r.transfer.status });
+      setMsg('Dispute raised. Compliance will review it.');
+    } catch (err) {
+      setError((err as Error).message);
+    }
+  }
 
   useEffect(() => {
     api<{ transaction: Transaction }>(`/transactions/${id}`)
@@ -43,6 +58,8 @@ export function ReceiptPage() {
         <dt>Created</dt><dd>{new Date(tx.createdAt).toLocaleString('en-PK')}</dd>
         <dt>Settled</dt><dd>{tx.settledAt ? new Date(tx.settledAt).toLocaleString('en-PK') : '—'}</dd>
       </dl>
+      {tx.status === 'SETTLED' && tx.senderWallet.user.id === user?.id && <p><button className="secondary" onClick={() => void dispute()}>Dispute this transfer</button></p>}
+      {msg && <p className="ok">{msg}</p>}
       <Link to="/">Back to wallet</Link>
     </section>
   );

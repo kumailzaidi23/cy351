@@ -5,13 +5,19 @@ export interface QueueItem {
   amount: string;
   memo: string | null;
   createdAt: string;
-  senderWallet: { user: { fullName: string; phone: string; kycTier: number } };
-  recipientWallet: { user: { fullName: string; phone: string } };
+  disputeReason?: string | null;
+  senderWallet: { user: { id: number; fullName: string; phone: string; kycTier: number } };
+  recipientWallet: { user: { id: number; fullName: string; phone: string } };
 }
 
 const URL_RE = /(https?:\/\/[^\s<]+)/g;
 
-export function QueueRow({ item }: { item: QueueItem }) {
+interface Props {
+  item: QueueItem;
+  actions: { label: string; onClick: () => void; secondary?: boolean }[];
+}
+
+export function QueueRow({ item, actions }: Props) {
   // VULN: V11 — the memo is turned into HTML "so links in memos are clickable" and rendered
   // with dangerouslySetInnerHTML. Customer-controlled markup executes in the officer's session.
   const memoHtml = (item.memo ?? '').replace(URL_RE, '<a href="$1" target="_blank">$1</a>');
@@ -28,7 +34,15 @@ export function QueueRow({ item }: { item: QueueItem }) {
         <div className="muted">{item.recipientWallet.user.phone}</div>
       </td>
       <td className="num">{pkr(item.amount)}</td>
-      <td dangerouslySetInnerHTML={{ __html: memoHtml }} />
+      <td>
+        <div dangerouslySetInnerHTML={{ __html: memoHtml }} />
+        {item.disputeReason && <div className="muted">Dispute: {item.disputeReason}</div>}
+      </td>
+      <td className="actions">
+        {actions.map((a) => (
+          <button key={a.label} className={a.secondary ? 'secondary' : undefined} onClick={a.onClick}>{a.label}</button>
+        ))}
+      </td>
     </tr>
   );
 }
