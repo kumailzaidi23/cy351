@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { pkr } from '../../api';
 
 export interface QueueItem {
@@ -10,7 +11,26 @@ export interface QueueItem {
   recipientWallet: { user: { id: number; fullName: string; phone: string } };
 }
 
-const URL_RE = /(https?:\/\/[^\s<]+)/g;
+const URL_RE = /(https?:\/\/[^\s<>"']+)/g;
+
+/**
+ * Fix for V11: the memo is split into plain-text and URL parts and rendered as React children,
+ * so it is always escaped. Only http(s) URLs become links (never javascript:), and they open
+ * without access to this window. A strict CSP in nginx.conf is the second layer.
+ */
+function Memo({ text }: { text: string }) {
+  return (
+    <>
+      {text.split(URL_RE).map((part, i) =>
+        i % 2 === 1 ? (
+          <a key={i} href={part} target="_blank" rel="noopener noreferrer nofollow">{part}</a>
+        ) : (
+          <Fragment key={i}>{part}</Fragment>
+        ),
+      )}
+    </>
+  );
+}
 
 interface Props {
   item: QueueItem;
@@ -18,9 +38,6 @@ interface Props {
 }
 
 export function QueueRow({ item, actions }: Props) {
-  // VULN: V11 — the memo is turned into HTML "so links in memos are clickable" and rendered
-  // with dangerouslySetInnerHTML. Customer-controlled markup executes in the officer's session.
-  const memoHtml = (item.memo ?? '').replace(URL_RE, '<a href="$1" target="_blank">$1</a>');
   return (
     <tr>
       <td>#{item.id}</td>
@@ -35,7 +52,7 @@ export function QueueRow({ item, actions }: Props) {
       </td>
       <td className="num">{pkr(item.amount)}</td>
       <td>
-        <div dangerouslySetInnerHTML={{ __html: memoHtml }} />
+        <div className="memo"><Memo text={item.memo ?? ''} /></div>
         {item.disputeReason && <div className="muted">Dispute: {item.disputeReason}</div>}
       </td>
       <td className="actions">
