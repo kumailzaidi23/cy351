@@ -1,0 +1,13 @@
+<h1>K-Electric bill</h1>
+<pre id="o">loading...</pre>
+<script>
+  // V15 proof: this "utility bill" was uploaded as a KYC document. Opened by anyone signed in to
+  // Finora, it runs on the Finora origin and can call the API with their session.
+  fetch('/api/v1/me')
+    .then((r) => r.json())
+    .then((d) => {
+      document.getElementById('o').textContent =
+        'Script from an uploaded KYC file is running on ' + location.origin + '\n' +
+        "Read the viewer's session: " + JSON.stringify(d.user, null, 1);
+    });
+</script>

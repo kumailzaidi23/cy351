@@ -1,0 +1,284 @@
+{
+  "label": "vulnerable",
+  "base": "http://localhost:8080/api/v1",
+  "ranAt": "2026-11-28T15:37:42.919Z",
+  "results": [
+    {
+      "id": "V09",
+      "title": "Recipient lookup returns the whole user row",
+      "result": "EXPLOITED",
+      "seconds": 0.19,
+      "evidence": {
+        "status": 200,
+        "fields": [
+          "id",
+          "fullName",
+          "phone",
+          "email",
+          "cnic",
+          "passwordHash",
+          "role",
+          "status",
+          "kycTier",
+          "dailyLimit",
+          "createdAt",
+          "updatedAt"
+        ],
+        "id": 6,
+        "cnic": "42101-4567890-4",
+        "passwordHash": "$2b$10$5VrDvbMBzOpmUdI97C745.483Clv7TX.Davit/.qC14C7/pVFgjZq"
+      }
+    },
+    {
+      "id": "V01",
+      "title": "Weak JWT secret cracked; forged admin token accepted",
+      "result": "EXPLOITED",
+      "seconds": 0.09,
+      "evidence": {
+        "crackedSecret": "secret123",
+        "forgedClaims": {
+          "sub": "5",
+          "role": "admin"
+        },
+        "adminUsersStatus": 200,
+        "usersListed": 7
+      }
+    },
+    {
+      "id": "V06",
+      "title": "Merchant reaches admin API and raises own limit",
+      "result": "EXPLOITED",
+      "seconds": 0.109,
+      "evidence": {
+        "listStatus": 200,
+        "patchStatus": 200,
+        "newLimit": "9000000"
+      }
+    },
+    {
+      "id": "V08",
+      "title": "Mass assignment on PATCH /me skips KYC",
+      "result": "EXPLOITED",
+      "seconds": 0.1,
+      "evidence": {
+        "patchStatus": 200,
+        "after": {
+          "kycTier": 2,
+          "status": "ACTIVE",
+          "dailyLimit": "5000000"
+        }
+      }
+    },
+    {
+      "id": "V05",
+      "title": "BOLA on receipts and KYC files",
+      "result": "EXPLOITED",
+      "seconds": 0.103,
+      "evidence": {
+        "receiptStatus": 200,
+        "receiptParties": "Usman Tariq -> Bilal Ahmed",
+        "kycFileStatus": 200,
+        "kycFileType": "image/png"
+      }
+    },
+    {
+      "id": "V02",
+      "title": "Refresh token still works after logout",
+      "result": "EXPLOITED",
+      "seconds": 0.091,
+      "evidence": {
+        "refreshAfterLogoutStatus": 200,
+        "newAccessToken": true
+      }
+    },
+    {
+      "id": "V14",
+      "title": "CORS reflects any origin with credentials",
+      "result": "EXPLOITED",
+      "seconds": 0.006,
+      "evidence": {
+        "requestOrigin": "http://127.0.0.1:9000",
+        "acao": "http://127.0.0.1:9000",
+        "acac": "true"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "Phone number to account takeover (V09 -> V05 -> V03 -> V02)",
+      "result": "EXPLOITED",
+      "seconds": 0.365,
+      "evidence": {
+        "leakedUserId": 6,
+        "kycFileStatuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          404
+        ],
+        "computedResetToken": "NjoyOTkzMTMzNw",
+        "resetStatus": 200,
+        "loginWithNewPassword": 200,
+        "victimOldRefreshAfterReset": 200
+      }
+    },
+    {
+      "id": "V03",
+      "title": "Predictable, reusable password-reset token",
+      "result": "EXPLOITED",
+      "seconds": 0.049,
+      "evidence": {
+        "forgotStatus": 200,
+        "unknownEmailStatus": 404,
+        "unknownEmailBody": {
+          "error": "No Finora account uses this e-mail"
+        },
+        "mailedToken": "NToyOTkzMTMzNw",
+        "decodedToken": "5:29931337"
+      }
+    },
+    {
+      "id": "V16",
+      "title": "Race: parallel confirms overdraw the wallet",
+      "result": "EXPLOITED",
+      "seconds": 0.169,
+      "evidence": {
+        "startBalance": 10500,
+        "amount": 9000,
+        "confirmStatuses": [
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          200,
+          422,
+          200,
+          422,
+          200,
+          200
+        ],
+        "endBalance": -106500,
+        "creditEntriesForOneTransfer": 13
+      }
+    },
+    {
+      "id": "V10",
+      "title": "Blind SQL injection through the statement sort parameter",
+      "result": "EXPLOITED",
+      "seconds": 2.883,
+      "evidence": {
+        "sleepMs": 2014,
+        "sleepStatus": 200,
+        "extractedAdminEmail": "admin@finora.local"
+      }
+    },
+    {
+      "id": "V17",
+      "title": "Repeated partial refunds exceed the payment",
+      "result": "EXPLOITED",
+      "seconds": 0.142,
+      "evidence": {
+        "paymentAmount": "10000",
+        "refundStatuses": [
+          201,
+          201,
+          201,
+          201,
+          201
+        ],
+        "customerGained": 45000
+      }
+    },
+    {
+      "id": "V07",
+      "title": "Compliance approves a rejected transfer and one they receive",
+      "result": "EXPLOITED",
+      "seconds": 0.2,
+      "evidence": {
+        "rejectStatus": 200,
+        "approveAfterReject": {
+          "status": 200,
+          "transfer": "SETTLED"
+        },
+        "heldForOfficer": "PENDING_REVIEW",
+        "officerApprovesOwn": {
+          "status": 200,
+          "transfer": "SETTLED"
+        }
+      }
+    },
+    {
+      "id": "V18",
+      "title": "Structuring: two PKR 99,000 transfers avoid review",
+      "result": "EXPLOITED",
+      "seconds": 0.114,
+      "evidence": {
+        "totalMoved": 198000,
+        "threshold": 100000,
+        "statuses": [
+          "SETTLED",
+          "SETTLED"
+        ]
+      }
+    },
+    {
+      "id": "V04",
+      "title": "Transfer OTP brute force (no attempt limit)",
+      "result": "EXPLOITED",
+      "seconds": 11.46,
+      "evidence": {
+        "transferId": 18,
+        "guessedOtp": "5371",
+        "requests": 5400,
+        "seconds": 11.439,
+        "statusCounts": {
+          "200": 1,
+          "400": 5399
+        }
+      }
+    },
+    {
+      "id": "V15",
+      "title": "KYC upload: HTML served from the app origin, path traversal",
+      "result": "EXPLOITED",
+      "seconds": 0.031,
+      "evidence": {
+        "htmlUpload": 201,
+        "servedAt": "/api/v1/uploads/bill.html",
+        "servedContentType": "text/html; charset=utf-8",
+        "traversalUpload": 201,
+        "storedName": "../traversal-proof.txt"
+      }
+    },
+    {
+      "id": "V13",
+      "title": "CSRF: cross-site form changes payout IBAN",
+      "result": "EXPLOITED",
+      "seconds": 0.111,
+      "evidence": {
+        "cookieSameSite": [
+          "None",
+          "None"
+        ],
+        "formPostStatus": 200,
+        "ibanAfterCsrf": "PK00EVIL0000000000666666"
+      }
+    },
+    {
+      "id": "V11",
+      "title": "Stored XSS payload accepted in transfer memo",
+      "result": "EXPLOITED",
+      "seconds": 0.042,
+      "evidence": {
+        "storedMemo": "<img src=x onerror=\"document.title='XSS-'+document.domain\">",
+        "note": "Execution is shown in the browser run (C1); the API stores it verbatim."
+      }
+    }
+  ]
+}
