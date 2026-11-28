@@ -22,9 +22,10 @@ export const app = express();
 app.set('trust proxy', 1); // behind the web container's nginx
 app.disable('x-powered-by');
 
-// VULN: V14 — reflects any Origin (including "null") and allows credentials, "so merchant
-// sites can integrate". Any web page can make authenticated cross-origin reads.
-app.use(cors({ origin: (_origin, cb) => cb(null, true), credentials: true }));
+// Fix for V14: the SPA is served from the same origin as the API, so it needs no CORS at all.
+// Only the configured first-party origin is allowed (for local Vite dev), and "null" or any
+// other origin gets no Access-Control-Allow-* headers, so browsers block cross-site reads.
+app.use(cors({ origin: [config.appOrigin], credentials: true }));
 app.use(express.json({ limit: '100kb' }));
 // Form posts are accepted so the checkout widget and no-JS fallbacks work.
 app.use(express.urlencoded({ extended: false }));
