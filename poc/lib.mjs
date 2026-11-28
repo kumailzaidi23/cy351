@@ -40,6 +40,8 @@ export async function login(who, password = PASSWORD) {
   return r.body; // { user, accessToken, refreshToken }
 }
 export const token = async (who) => (sessions.get(who) ?? (await login(who))).accessToken;
+/** Drops a cached session that a test has deliberately ended (logout, password reset). */
+export const forget = (who) => sessions.delete(who);
 
 /** Latest Mailpit message to `to` whose subject contains `subject`; returns its text. */
 export async function mail(to, subject, after = 0) {
