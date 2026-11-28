@@ -1,17 +1,21 @@
 import { useState, type FormEvent } from 'react';
-import { Link, Navigate, useNavigate } from 'react-router-dom';
+import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
 import { useAuth } from '../auth';
 
 export function LoginPage() {
   const { user, reload } = useAuth();
   const navigate = useNavigate();
+  const [params] = useSearchParams();
+  // Only same-app paths; "//host" would leave the site.
+  const nextRaw = params.get('next') ?? '/';
+  const next = nextRaw.startsWith('/') && !nextRaw.startsWith('//') ? nextRaw : '/';
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
-  if (user) return <Navigate to="/" replace />;
+  if (user) return <Navigate to={next} replace />;
 
   async function submit(e: FormEvent) {
     e.preventDefault();
@@ -20,7 +24,7 @@ export function LoginPage() {
     try {
       await api('/auth/login', { method: 'POST', json: { identifier, password } });
       await reload();
-      navigate('/');
+      navigate(next);
     } catch (err) {
       setError((err as Error).message);
     } finally {
@@ -45,7 +49,7 @@ export function LoginPage() {
         <button disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
       </form>
       <p className="muted">
-        New to Finora? <Link to="/register">Open a wallet</Link>
+        New to Finora? <Link to="/register">Open a wallet</Link> · <Link to="/forgot-password">Forgot password?</Link>
       </p>
     </div>
   );
