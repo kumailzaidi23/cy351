@@ -61,3 +61,4 @@ dd { margin: 0; }
 .center { text-align: center; margin-top: 20vh; }
 .actions { white-space: nowrap; }
 .actions button { margin-right: 4px; }
+.memo { overflow-wrap: anywhere; max-width: 340px; }
