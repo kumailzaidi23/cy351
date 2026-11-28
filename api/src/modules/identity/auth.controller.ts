@@ -1,14 +1,12 @@
 import { Router } from 'express';
 import bcrypt from 'bcryptjs';
-import jwt from 'jsonwebtoken';
 import { z } from 'zod';
 import { prisma } from '../../db';
-import { config } from '../../config';
 import { audit } from '../../lib/audit';
 import { HttpError, badRequest } from '../../lib/http';
 import { publicUser } from '../../lib/serialize';
-import { REFRESH_COOKIE } from '../../middleware/auth';
-import { clearSessionCookies, issueTokens, setSessionCookies } from './session';
+import { REFRESH_COOKIE, verifyAccess } from '../../middleware/auth';
+import { clearSessionCookies, createSession, endSession, rotateRefresh, setSessionCookies, sidForRefresh } from './session';
 
 export const authRouter = Router();
 
@@ -53,7 +51,7 @@ authRouter.post('/register', async (req, res) => {
   });
   await audit(req, 'USER_REGISTERED', { actorId: user.id, targetType: 'user', targetId: user.id });
 
-  const tokens = issueTokens(user);
+  const tokens = await createSession(user);
   setSessionCookies(res, tokens);
   res.status(201).json({ user: publicUser(user), ...tokens });
 });
@@ -81,33 +79,40 @@ authRouter.post('/login', async (req, res) => {
   }
   await audit(req, 'LOGIN_SUCCESS', { actorId: user.id });
 
-  const tokens = issueTokens(user);
+  const tokens = await createSession(user);
   setSessionCookies(res, tokens);
   res.json({ user: publicUser(user), ...tokens });
 });
 
+// Rotates the refresh token. A token that was already rotated ends the whole session (theft signal).
 authRouter.post('/refresh', async (req, res) => {
   const token: string | undefined = req.body?.refreshToken ?? req.cookies?.[REFRESH_COOKIE];
   if (!token) throw badRequest('refreshToken required');
-  let claims: { sub: string; typ?: string };
-  try {
-    claims = jwt.verify(token, config.jwtSecret, { algorithms: ['HS256'], issuer: config.jwtIssuer, audience: config.jwtAudience }) as typeof claims;
-  } catch {
-    throw new HttpError(401, 'Invalid refresh token');
-  }
-  if (claims.typ !== 'refresh') throw new HttpError(401, 'Invalid refresh token');
-  // VULN: V02 — any unexpired refresh JWT is accepted; there is no revocation list or rotation check.
-  const user = await prisma.user.findUnique({ where: { id: Number(claims.sub) } });
-  if (!user) throw new HttpError(401, 'Invalid refresh token');
-
-  const tokens = issueTokens(user);
+  const { userId, tokens } = await rotateRefresh(token);
+  const user = await prisma.user.findUnique({ where: { id: userId }, select: { status: true } });
+  if (!user || user.status === 'FROZEN') throw new HttpError(401, 'Invalid refresh token');
   setSessionCookies(res, tokens);
   res.json(tokens);
 });
 
+// Ends the server-side session named by the refresh token or the access token.
 authRouter.post('/logout', async (req, res) => {
-  // VULN: V02 — logout only clears browser cookies; previously issued tokens remain valid.
+  const refresh: string | undefined = req.body?.refreshToken ?? req.cookies?.[REFRESH_COOKIE];
+  let sid = refresh ? await sidForRefresh(refresh) : null;
+  let actorId: number | null = null;
+  const header = req.get('authorization');
+  const access = header?.startsWith('Bearer ') ? header.slice(7).trim() : req.cookies?.kp_at;
+  if (access) {
+    try {
+      const claims = verifyAccess(access);
+      actorId = Number(claims.sub);
+      sid ??= claims.sid ?? null;
+    } catch {
+      // expired access token: the refresh token (if any) still identifies the session
+    }
+  }
+  if (sid) await endSession(sid);
   clearSessionCookies(res);
-  await audit(req, 'LOGOUT');
+  await audit(req, 'LOGOUT', { actorId });
   res.status(204).end();
 });

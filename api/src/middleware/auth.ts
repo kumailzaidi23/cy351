@@ -3,12 +3,14 @@ import jwt from 'jsonwebtoken';
 import { config } from '../config';
 import { prisma } from '../db';
 import { HttpError } from '../lib/http';
+import { sessionActive } from '../modules/identity/session';
 
 export const ACCESS_COOKIE = 'kp_at';
 export const REFRESH_COOKIE = 'kp_rt';
 
 interface AccessClaims {
   sub: string;
+  sid?: string;
   typ?: string;
 }
 
@@ -38,6 +40,8 @@ export const requireAuth: RequestHandler = async (req, _res, next) => {
   // effect immediately and the token carries no authority of its own.
   const user = await prisma.user.findUnique({ where: { id: Number(claims.sub) }, select: { id: true, role: true, phone: true, status: true } });
   if (!user) throw new HttpError(401, 'Invalid or expired token');
+  // The login session must still exist: logout, password reset and freeze end it (V02).
+  if (!(await sessionActive(claims.sid, user.id))) throw new HttpError(401, 'Session ended. Please sign in again.');
   if (user.status === 'FROZEN') throw new HttpError(403, 'Account is frozen. Contact support.');
   req.user = { id: user.id, role: user.role, phone: user.phone };
   next();

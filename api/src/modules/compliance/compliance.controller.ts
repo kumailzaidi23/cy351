@@ -7,6 +7,7 @@ import { HttpError, idParam, notFound } from '../../lib/http';
 import { moveFunds, runInTx } from '../../lib/ledger';
 import { requireRole } from '../../middleware/rbac';
 import { approveTransfer, rejectTransfer } from './review.service';
+import { endAllSessions } from '../identity/session';
 
 export const complianceRouter = Router();
 complianceRouter.use(requireRole('compliance'));
@@ -122,6 +123,7 @@ complianceRouter.post('/users/:id/freeze', async (req, res) => {
     data: { status: frozen ? 'FROZEN' : target.kycTier > 0 ? 'ACTIVE' : 'PENDING_KYC' },
     select: { id: true, fullName: true, status: true },
   });
+  if (frozen) await endAllSessions(id);
   await audit(req, frozen ? 'ACCOUNT_FROZEN' : 'ACCOUNT_UNFROZEN', { targetType: 'user', targetId: id, metadata: { reason } });
   res.json({ user });
 });

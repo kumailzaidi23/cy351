@@ -20,8 +20,7 @@ export const config = {
   jwtIssuer: 'finora',
   jwtAudience: 'finora-api',
   accessTokenTtl: '15m',
-  // VULN: V02 — refresh tokens are stateless 30-day JWTs; nothing is stored server-side.
-  refreshTokenTtl: '30d',
+  // Refresh tokens are opaque and live in Redis for 30 days (identity/session.ts).
 
   otpTtlSeconds: 300,
   // Transfers above this amount wait for compliance review after OTP confirmation.
