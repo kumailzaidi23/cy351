@@ -4,6 +4,7 @@ import { z } from 'zod';
 import { prisma } from '../../db';
 import { audit } from '../../lib/audit';
 import { idParam, notFound } from '../../lib/http';
+import { runSettlement } from '../merchant/settlement.job';
 
 export const adminRouter = Router();
 
@@ -74,4 +75,42 @@ adminRouter.get('/audit-logs', async (req, res) => {
     include: { actor: { select: { fullName: true, role: true } } },
   });
   res.json({ logs });
+});
+
+// ---- Vouchers & cashback ------------------------------------------------------------------
+
+const voucherSchema = z.object({
+  code: z.string().trim().toUpperCase().regex(/^[A-Z0-9]{4,32}$/),
+  percent: z.number().int().min(1).max(50),
+  maxCashback: z.number().positive().max(10_000),
+  firstNPayments: z.number().int().min(1).max(20),
+});
+
+adminRouter.get('/vouchers', async (_req, res) => {
+  const vouchers = await prisma.voucher.findMany({ orderBy: { createdAt: 'desc' }, include: { _count: { select: { redemptions: true } } } });
+  res.json({ vouchers });
+});
+
+adminRouter.post('/vouchers', async (req, res) => {
+  const body = voucherSchema.parse(req.body);
+  const voucher = await prisma.voucher.create({ data: { ...body, maxCashback: new Prisma.Decimal(body.maxCashback) } });
+  await audit(req, 'VOUCHER_CREATED', { targetType: 'voucher', targetId: voucher.id, metadata: body });
+  res.status(201).json({ voucher });
+});
+
+adminRouter.patch('/vouchers/:id', async (req, res) => {
+  const id = idParam(req);
+  const { active } = z.object({ active: z.boolean() }).strict().parse(req.body);
+  const voucher = await prisma.voucher.update({ where: { id }, data: { active } });
+  await audit(req, 'VOUCHER_UPDATED', { targetType: 'voucher', targetId: id, metadata: { active } });
+  res.json({ voucher });
+});
+
+// ---- Settlement -----------------------------------------------------------------------------
+
+// Runs the daily merchant settlement now (used for demos instead of waiting 24 hours).
+adminRouter.post('/settlements/run', async (req, res) => {
+  const payouts = await runSettlement();
+  await audit(req, 'SETTLEMENT_TRIGGERED', { metadata: { count: payouts.length } });
+  res.json({ payouts });
 });

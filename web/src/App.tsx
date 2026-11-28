@@ -9,6 +9,9 @@ import { ProfilePage } from './pages/Profile';
 import { AdminPage } from './pages/Admin';
 import { CompliancePage } from './features/compliance/CompliancePage';
 import { MerchantPage } from './pages/Merchant';
+import { ForgotPasswordPage, ResetPasswordPage } from './pages/PasswordReset';
+import { KycPage } from './pages/Kyc';
+import { PayPage } from './features/checkout/PayPage';
 
 function Layout() {
   const { user, loading, logout } = useAuth();
@@ -27,6 +30,7 @@ function Layout() {
           {user.role === 'compliance' && <NavLink to="/compliance">Review queue</NavLink>}
           {/* Admin menu is only rendered for admins; the API's guard is looser (V06). */}
           {user.role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
+          {user.role === 'customer' && <NavLink to="/kyc">KYC</NavLink>}
           <NavLink to="/profile">Profile</NavLink>
         </nav>
         <span className="who">
@@ -54,6 +58,9 @@ export function App() {
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/register" element={<RegisterPage />} />
+      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/reset-password" element={<ResetPasswordPage />} />
+      <Route path="/pay/:code" element={<PayPage />} />
       <Route element={<Layout />}>
         <Route index element={<DashboardPage />} />
         <Route path="send" element={<SendPage />} />
@@ -62,6 +69,7 @@ export function App() {
         <Route path="merchant" element={<MerchantPage />} />
         <Route path="compliance" element={<CompliancePage />} />
         <Route path="admin" element={<AdminPage />} />
+        <Route path="kyc" element={<KycPage />} />
       </Route>
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

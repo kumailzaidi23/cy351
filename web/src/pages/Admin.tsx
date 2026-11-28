@@ -107,6 +107,8 @@ export function AdminPage() {
         </tbody>
       </table>
 
+      <VoucherPanel />
+
       <h2>Audit log</h2>
       <table>
         <thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Target</th><th>IP</th></tr></thead>
@@ -123,5 +125,56 @@ export function AdminPage() {
         </tbody>
       </table>
     </section>
+  );
+}
+
+interface Voucher { id: number; code: string; percent: number; maxCashback: string; firstNPayments: number; active: boolean; _count: { redemptions: number } }
+
+function VoucherPanel() {
+  const [vouchers, setVouchers] = useState<Voucher[]>([]);
+  const [form, setForm] = useState({ code: '', percent: '10', maxCashback: '300', firstNPayments: '3' });
+  const [msg, setMsg] = useState('');
+  const [error, setError] = useState('');
+  const load = () => api<{ vouchers: Voucher[] }>('/admin/vouchers').then((r) => setVouchers(r.vouchers)).catch((e: Error) => setError(e.message));
+  useEffect(() => void load(), []);
+
+  const call = async (fn: () => Promise<unknown>) => {
+    setError(''); setMsg('');
+    try { await fn(); await load(); } catch (err) { setError((err as Error).message); }
+  };
+  const create = () => call(() => api('/admin/vouchers', { method: 'POST', json: {
+    code: form.code, percent: Number(form.percent), maxCashback: Number(form.maxCashback), firstNPayments: Number(form.firstNPayments),
+  } }));
+  const settle = () => call(async () => {
+    const r = await api<{ payouts: unknown[] }>('/admin/settlements/run', { method: 'POST' });
+    setMsg(`Settlement run complete: ${r.payouts.length} payout(s).`);
+  });
+
+  return (
+    <>
+      <h2>Merchant settlement</h2>
+      <p className="muted">Runs automatically every 24 hours. <button onClick={() => void settle()}>Run now</button></p>
+      {msg && <p className="ok">{msg}</p>}
+      <h2>Vouchers</h2>
+      {error && <p className="error">{error}</p>}
+      <div className="toolbar">
+        <input placeholder="CODE" value={form.code} onChange={(e) => setForm({ ...form, code: e.target.value.toUpperCase() })} />
+        <input className="small" title="Cashback %" value={form.percent} onChange={(e) => setForm({ ...form, percent: e.target.value })} />
+        <input className="small" title="Max cashback PKR" value={form.maxCashback} onChange={(e) => setForm({ ...form, maxCashback: e.target.value })} />
+        <input className="small" title="First N payments" value={form.firstNPayments} onChange={(e) => setForm({ ...form, firstNPayments: e.target.value })} />
+        <button onClick={() => void create()}>Create</button>
+      </div>
+      <table>
+        <thead><tr><th>Code</th><th>Cashback</th><th>Applies to</th><th>Used</th><th /></tr></thead>
+        <tbody>
+          {vouchers.map((v) => (
+            <tr key={v.id}>
+              <td>{v.code}</td><td>{v.percent}% up to {pkr(v.maxCashback)}</td><td>first {v.firstNPayments} payments</td><td>{v._count.redemptions}</td>
+              <td><button className="secondary" onClick={() => void call(() => api(`/admin/vouchers/${v.id}`, { method: 'PATCH', json: { active: !v.active } }))}>{v.active ? 'Disable' : 'Enable'}</button></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
   );
 }
