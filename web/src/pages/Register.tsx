@@ -31,7 +31,7 @@ export function RegisterPage() {
 
   return (
     <div className="auth-card">
-      <h1>Open a KhaataPay wallet</h1>
+      <h1>Open a Finora wallet</h1>
       <form onSubmit={submit}>
         <label>Full name<input value={form.fullName} onChange={set('fullName')} required /></label>
         <label>Mobile number<input value={form.phone} onChange={set('phone')} placeholder="03XXXXXXXXX" required /></label>

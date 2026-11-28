@@ -1,4 +1,4 @@
-# KhaataPay — CY-351 Web Application Security Semester Project
+# Finora — CY-351 Web Application Security Semester Project
 
 Peer-to-peer PKR wallet and merchant settlement platform built in two states:
 
@@ -62,23 +62,23 @@ First startup runs the non-exposed migration job, then the API idempotently load
 
 | Surface | URL |
 |---|---|
-| KhaataPay SPA | http://localhost:8080 |
+| Finora SPA | http://localhost:8080 |
 | API health | http://localhost:8080/api/v1/health |
 | Mailpit OTP inbox | http://localhost:8025 |
 | Direct API (debug) | http://localhost:4000/api/v1 |
-| PostgreSQL (debug) | `localhost:5432`, database/user/password `khaatapay`/`khaata`/`khaata` |
+| PostgreSQL (debug) | `localhost:5432`, database/user/password `finora`/`finora`/`finora` |
 
 Stop with `docker compose down`. To erase the database and reload the original seed, use `docker compose down -v`, then start again.
 
 ## Seed accounts
 
-All identities and financial details are fictitious. Every account uses password **`Khaata@2026`**.
+All identities and financial details are fictitious. Every account uses password **`Finora@2026`**.
 
 | Role | Login | Name / purpose |
 |---|---|---|
-| Admin | `admin@khaatapay.local` | Sana Malik — user and audit console |
-| Compliance | `compliance@khaatapay.local` | Hamza Qureshi — high-value review queue |
-| Merchant | `merchant@khaatapay.local` | Bilal Ahmed — Bilal Chai Corner |
+| Admin | `admin@finora.local` | Sana Malik — user and audit console |
+| Compliance | `compliance@finora.local` | Hamza Qureshi — high-value review queue |
+| Merchant | `merchant@finora.local` | Bilal Ahmed — Bilal Chai Corner |
 | Customer | `ayesha@example.pk` or `03001234567` | Ayesha Khan — funded tier-2 wallet |
 | Customer | `usman@example.pk` | Usman Tariq — tier-1 wallet |
 | Customer | `fatima@example.pk` | Fatima Raza — tier-1 wallet |

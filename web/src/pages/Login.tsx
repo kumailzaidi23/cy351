@@ -30,7 +30,7 @@ export function LoginPage() {
 
   return (
     <div className="auth-card">
-      <h1>KhaataPay</h1>
+      <h1>Finora</h1>
       <p className="muted">Sign in with your mobile number or e-mail.</p>
       <form onSubmit={submit}>
         <label>
@@ -45,7 +45,7 @@ export function LoginPage() {
         <button disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
       </form>
       <p className="muted">
-        New to KhaataPay? <Link to="/register">Open a wallet</Link>
+        New to Finora? <Link to="/register">Open a wallet</Link>
       </p>
     </div>
   );

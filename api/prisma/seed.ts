@@ -6,7 +6,7 @@ import bcrypt from 'bcryptjs';
 import { Prisma, PrismaClient, type Role, type UserStatus } from '@prisma/client';
 
 const prisma = new PrismaClient();
-export const SEED_PASSWORD = 'Khaata@2026';
+export const SEED_PASSWORD = 'Finora@2026';
 
 const D = (v: number | string) => new Prisma.Decimal(v);
 const daysAgo = (d: number, h = 10) => new Date(Date.now() - d * 86_400_000 + (h - 10) * 3_600_000);
@@ -26,10 +26,10 @@ interface SeedUser {
 }
 
 const users: SeedUser[] = [
-  { key: 'admin', fullName: 'Sana Malik', phone: '03000000001', email: 'admin@khaatapay.local', cnic: '35202-1000001-1', role: 'admin', status: 'ACTIVE', kycTier: 2, dailyLimit: 500_000, opening: 0 },
-  { key: 'compliance', fullName: 'Hamza Qureshi', phone: '03000000002', email: 'compliance@khaatapay.local', cnic: '35202-1000002-3', role: 'compliance', status: 'ACTIVE', kycTier: 2, dailyLimit: 500_000, opening: 15_000 },
+  { key: 'admin', fullName: 'Sana Malik', phone: '03000000001', email: 'admin@finora.local', cnic: '35202-1000001-1', role: 'admin', status: 'ACTIVE', kycTier: 2, dailyLimit: 500_000, opening: 0 },
+  { key: 'compliance', fullName: 'Hamza Qureshi', phone: '03000000002', email: 'compliance@finora.local', cnic: '35202-1000002-3', role: 'compliance', status: 'ACTIVE', kycTier: 2, dailyLimit: 500_000, opening: 15_000 },
   {
-    key: 'merchant', fullName: 'Bilal Ahmed', phone: '03000000003', email: 'merchant@khaatapay.local', cnic: '35202-1000003-5', role: 'merchant', status: 'ACTIVE', kycTier: 2, dailyLimit: 1_000_000, opening: 80_000,
+    key: 'merchant', fullName: 'Bilal Ahmed', phone: '03000000003', email: 'merchant@finora.local', cnic: '35202-1000003-5', role: 'merchant', status: 'ACTIVE', kycTier: 2, dailyLimit: 1_000_000, opening: 80_000,
     merchant: { businessName: 'Bilal Chai Corner', payoutIban: 'PK36SCBL0000001123456702', websiteUrl: 'https://bilalchai.example' },
   },
   { key: 'ayesha', fullName: 'Ayesha Khan', phone: '03001234567', email: 'ayesha@example.pk', cnic: '35202-2345678-2', role: 'customer', status: 'ACTIVE', kycTier: 2, dailyLimit: 500_000, opening: 250_000 },

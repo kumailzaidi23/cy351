@@ -44,7 +44,7 @@ transfersRouter.post('/transfers', async (req, res) => {
   if (sender.status === 'FROZEN') throw forbidden('Account is frozen');
 
   const recipient = await prisma.user.findUnique({ where: { phone: body.recipientPhone }, include: { wallet: true } });
-  if (!recipient?.wallet) throw notFound('No KhaataPay account for this number');
+  if (!recipient?.wallet) throw notFound('No Finora account for this number');
   if (recipient.id === sender.id) throw badRequest('Cannot send money to yourself');
   if (recipient.status === 'FROZEN') throw badRequest('Recipient account cannot receive funds');
 
@@ -69,7 +69,7 @@ transfersRouter.post('/transfers', async (req, res) => {
   try {
     await sendMail(
       sender.email,
-      `KhaataPay OTP for transfer #${transfer.id}`,
+      `Finora OTP for transfer #${transfer.id}`,
       `Your one-time code to send PKR ${amount.toFixed(2)} to ${recipient.fullName} is ${otp}. It expires in 5 minutes.`,
     );
   } catch (err) {

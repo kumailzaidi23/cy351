@@ -4,7 +4,7 @@ export const config = {
   redisUrl: process.env.REDIS_URL ?? 'redis://localhost:6379',
   smtpHost: process.env.SMTP_HOST ?? 'localhost',
   smtpPort: Number(process.env.SMTP_PORT ?? 1025),
-  mailFrom: process.env.MAIL_FROM ?? 'KhaataPay <no-reply@khaatapay.local>',
+  mailFrom: process.env.MAIL_FROM ?? 'Finora <no-reply@finora.local>',
 
   // VULN: V01 — short, dictionary-word HS256 secret hard-coded in source instead of
   // a 256-bit random value from the environment. Crackable offline from any issued token.

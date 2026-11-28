@@ -1,8 +1,8 @@
 {
-  "name": "khaatapay-api",
+  "name": "finora-api",
   "version": "0.1.0",
   "private": true,
-  "description": "KhaataPay REST API (CY-351 vulnerable branch)",
+  "description": "Finora REST API (CY-351 vulnerable branch)",
   "type": "commonjs",
   "scripts": {
     "build": "tsc -p tsconfig.json",

@@ -1,13 +1,13 @@
-# KhaataPay lab stack. Binds only to 127.0.0.1 — the vulnerable branch must never be exposed.
-name: khaatapay
+# Finora lab stack. Binds only to 127.0.0.1 — the vulnerable branch must never be exposed.
+name: finora
 
 services:
   db:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-khaata}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-khaata}
-      POSTGRES_DB: ${POSTGRES_DB:-khaatapay}
+      POSTGRES_USER: ${POSTGRES_USER:-finora}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-finora}
+      POSTGRES_DB: ${POSTGRES_DB:-finora}
     volumes:
       - pgdata:/var/lib/postgresql/data
     ports:
@@ -36,7 +36,7 @@ services:
       context: ./api
       target: migrate
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-khaata}:${POSTGRES_PASSWORD:-khaata}@db:5432/${POSTGRES_DB:-khaatapay}?schema=public
+      DATABASE_URL: postgresql://${POSTGRES_USER:-finora}:${POSTGRES_PASSWORD:-finora}@db:5432/${POSTGRES_DB:-finora}?schema=public
     depends_on:
       db:
         condition: service_healthy
@@ -47,7 +47,7 @@ services:
       context: ./api
       target: runtime
     environment:
-      DATABASE_URL: postgresql://${POSTGRES_USER:-khaata}:${POSTGRES_PASSWORD:-khaata}@db:5432/${POSTGRES_DB:-khaatapay}?schema=public
+      DATABASE_URL: postgresql://${POSTGRES_USER:-finora}:${POSTGRES_PASSWORD:-finora}@db:5432/${POSTGRES_DB:-finora}?schema=public
       REDIS_URL: redis://redis:6379
       SMTP_HOST: mailpit
       SMTP_PORT: "1025"

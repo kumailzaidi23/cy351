@@ -19,7 +19,7 @@ function Layout() {
   return (
     <>
       <header className="topbar">
-        <span className="brand">KhaataPay</span>
+        <span className="brand">Finora</span>
         <nav>
           <NavLink to="/" end>Wallet</NavLink>
           <NavLink to="/send">Send money</NavLink>

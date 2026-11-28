@@ -1,4 +1,4 @@
-// KhaataPay data model (Phase 1 skeleton).
+// Finora data model (Phase 1 skeleton).
 // Tables and columns use snake_case in PostgreSQL; models use camelCase in TypeScript.
 
 generator client {

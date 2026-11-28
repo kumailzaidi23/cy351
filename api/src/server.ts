@@ -4,7 +4,7 @@ import { prisma } from './db';
 import { redis } from './redis';
 
 const server = app.listen(config.port, () => {
-  console.log(`KhaataPay API listening on :${config.port}`);
+  console.log(`Finora API listening on :${config.port}`);
 });
 
 async function shutdown(signal: string) {

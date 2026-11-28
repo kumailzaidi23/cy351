@@ -44,6 +44,6 @@ profileRouter.get('/users/lookup', async (req, res) => {
   // VULN: V09 — excessive data exposure. The full user row (CNIC, e-mail, KYC tier, status,
   // password hash) is returned although the UI only displays fullName. Not rate limited.
   const user = await prisma.user.findUnique({ where: { phone } });
-  if (!user) throw notFound('No KhaataPay account for this number');
+  if (!user) throw notFound('No Finora account for this number');
   res.json({ user });
 });
