@@ -52,6 +52,10 @@ services:
       SMTP_HOST: mailpit
       SMTP_PORT: "1025"
       TZ: Asia/Karachi
+      APP_ORIGIN: http://localhost:8080
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - uploads:/app/uploads
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -69,5 +73,15 @@ services:
     ports:
       - "127.0.0.1:8080:80"
 
+  # Stand-in for a hostile website used by the CSRF, CORS and DOM-XSS proofs of concept.
+  # Reached as http://127.0.0.1:9000, a different site from http://localhost:8080.
+  attacker:
+    image: nginx:alpine
+    volumes:
+      - ./poc/attacker:/usr/share/nginx/html:ro
+    ports:
+      - "127.0.0.1:9000:80"
+
 volumes:
   pgdata:
+  uploads:
