@@ -1,13 +1,13 @@
 {
   "label": "hardened",
   "base": "http://localhost:8080/api/v1",
-  "ranAt": "2026-11-28T16:20:54.734Z",
+  "ranAt": "2026-11-28T17:02:36.714Z",
   "results": [
     {
       "id": "V09",
       "title": "Recipient lookup returns the whole user row",
       "result": "BLOCKED",
-      "seconds": 0.187,
+      "seconds": 0.189,
       "evidence": {
         "status": 200,
         "fields": [
@@ -19,7 +19,7 @@
       "id": "V01",
       "title": "Weak JWT secret cracked; forged admin token accepted",
       "result": "BLOCKED",
-      "seconds": 0.086,
+      "seconds": 0.088,
       "evidence": {
         "header": {
           "alg": "HS256",
@@ -33,7 +33,7 @@
       "id": "V06",
       "title": "Merchant reaches admin API and raises own limit",
       "result": "BLOCKED",
-      "seconds": 0.103,
+      "seconds": 0.104,
       "evidence": {
         "listStatus": 403,
         "patchStatus": 403
@@ -57,7 +57,7 @@
       "id": "V05",
       "title": "BOLA on receipts and KYC files",
       "result": "BLOCKED",
-      "seconds": 0.102,
+      "seconds": 0.1,
       "evidence": {
         "receiptStatus": 404,
         "receiptParties": null,
@@ -69,7 +69,7 @@
       "id": "V02",
       "title": "Refresh token still works after logout",
       "result": "BLOCKED",
-      "seconds": 0.093,
+      "seconds": 0.095,
       "evidence": {
         "refreshAfterLogoutStatus": 401,
         "newAccessToken": false
@@ -79,7 +79,7 @@
       "id": "V14",
       "title": "CORS reflects any origin with credentials",
       "result": "BLOCKED",
-      "seconds": 0.007,
+      "seconds": 0.006,
       "evidence": {
         "requestOrigin": "http://127.0.0.1:9000",
         "acao": null,
@@ -90,7 +90,7 @@
       "id": "C2",
       "title": "Phone number to account takeover (V09 -> V05 -> V03 -> V02)",
       "result": "BLOCKED",
-      "seconds": 0.008,
+      "seconds": 0.006,
       "evidence": {
         "step": "V09 lookup",
         "status": 200,
@@ -103,30 +103,30 @@
       "id": "V03",
       "title": "Predictable, reusable password-reset token",
       "result": "BLOCKED",
-      "seconds": 0.047,
+      "seconds": 0.049,
       "evidence": {
         "forgotStatus": 200,
         "unknownEmailStatus": 200,
         "unknownEmailBody": {
           "message": "If an account uses this e-mail, a reset link has been sent"
         },
-        "mailedToken": "d3o0sQZ-NMBCy4PSxcDsRvYyQtx9IM6ZdWaWyWt4vQg",
-        "decodedToken": "wz4�\u0006~4�B˃����F�2B�} Ιuf��kx�\b"
+        "mailedToken": "8XE2UHDyiYa1sf-CGozBlK20UZStfX7hqp5hGYQK-W0",
+        "decodedToken": "�q6Pp򉆵���\u001a�����Q��}~᪞a\u0019�\n�m"
       }
     },
     {
       "id": "V16",
       "title": "Race: parallel confirms overdraw the wallet",
       "result": "BLOCKED",
-      "seconds": 0.227,
+      "seconds": 0.221,
       "evidence": {
         "startBalance": 10500,
         "amount": 9000,
         "confirmStatuses": [
           409,
-          409,
-          409,
           200,
+          409,
+          409,
           409,
           409,
           409,
@@ -147,10 +147,10 @@
       "id": "V10",
       "title": "Blind SQL injection through the statement sort parameter",
       "result": "BLOCKED",
-      "seconds": 0.026,
+      "seconds": 0.025,
       "evidence": {
         "sleepStatus": 200,
-        "sleepMs": 11,
+        "sleepMs": 10,
         "trueFirstRow": 16,
         "falseFirstRow": 16
       }
@@ -159,7 +159,7 @@
       "id": "V17",
       "title": "Repeated partial refunds exceed the payment",
       "result": "BLOCKED",
-      "seconds": 0.109,
+      "seconds": 0.104,
       "evidence": {
         "paymentAmount": "10000",
         "refundStatuses": [
@@ -176,7 +176,7 @@
       "id": "V07",
       "title": "Compliance approves a rejected transfer and one they receive",
       "result": "BLOCKED",
-      "seconds": 0.16,
+      "seconds": 0.159,
       "evidence": {
         "rejectStatus": 200,
         "approveAfterReject": {
@@ -194,7 +194,7 @@
       "id": "V18",
       "title": "Structuring: two PKR 99,000 transfers avoid review",
       "result": "BLOCKED",
-      "seconds": 0.099,
+      "seconds": 0.098,
       "evidence": {
         "totalMoved": 198000,
         "threshold": 100000,
@@ -208,24 +208,24 @@
       "id": "V04",
       "title": "Transfer OTP brute force (no attempt limit)",
       "result": "BLOCKED",
-      "seconds": 0.939,
+      "seconds": 0.937,
       "evidence": {
         "transferId": 14,
         "statusCounts": {
           "400": 4,
-          "409": 19,
-          "410": 2,
-          "423": 5,
+          "409": 16,
+          "410": 4,
+          "423": 6,
           "429": 370
         },
-        "seconds": 0.915
+        "seconds": 0.914
       }
     },
     {
       "id": "V15",
       "title": "KYC upload: HTML served from the app origin, path traversal",
       "result": "BLOCKED",
-      "seconds": 0.018,
+      "seconds": 0.017,
       "evidence": {
         "htmlUpload": 415,
         "servedAt": null,
@@ -238,7 +238,7 @@
       "id": "V13",
       "title": "CSRF: cross-site form changes payout IBAN",
       "result": "BLOCKED",
-      "seconds": 0.089,
+      "seconds": 0.085,
       "evidence": {
         "cookieSameSite": [
           "Lax",
@@ -252,7 +252,7 @@
       "id": "V11",
       "title": "Stored XSS: memo markup reaches the compliance page unescaped",
       "result": "BLOCKED",
-      "seconds": 0.049,
+      "seconds": 0.045,
       "evidence": {
         "storedMemo": "<img src=x onerror=\"document.title='XSS-'+document.domain\">",
         "pageCsp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
