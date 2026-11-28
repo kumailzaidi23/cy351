@@ -3,7 +3,7 @@ import cookieParser from 'cookie-parser';
 import cors from 'cors';
 import { prisma } from './db';
 import { redis } from './redis';
-import { errorHandler, notFound } from './lib/http';
+import { HttpError, errorHandler, notFound } from './lib/http';
 import { requireAuth } from './middleware/auth';
 import { requireRole } from './middleware/rbac';
 import { authRouter } from './modules/identity/auth.controller';
@@ -27,18 +27,23 @@ app.disable('x-powered-by');
 // other origin gets no Access-Control-Allow-* headers, so browsers block cross-site reads.
 app.use(cors({ origin: [config.appOrigin], credentials: true }));
 app.use(express.json({ limit: '100kb' }));
-// Form posts are accepted so the checkout widget and no-JS fallbacks work.
-app.use(express.urlencoded({ extended: false }));
-// VULN: V13 — a POST with `_method=PUT` (form field) is treated as a PUT, so a plain HTML form
-// on another site can reach PUT endpoints. Combined with SameSite=None cookies and no CSRF token.
+app.use(cookieParser());
+
+// Fix for V13 (CSRF). Defence in depth, each layer enough on its own for this attack:
+//  - session cookies are SameSite=Lax (identity/session.ts), so cross-site POSTs carry none;
+//  - no urlencoded parser and no `_method` override: an HTML form cannot produce a JSON PUT;
+//  - every state-changing request must come from the first-party Origin (or have none, as
+//    for curl/Postman clients that authenticate with a Bearer header, not cookies).
+const SAFE_METHODS: Record<string, true> = { GET: true, HEAD: true, OPTIONS: true };
 app.use((req, _res, next) => {
-  const override = req.body?._method;
-  if (req.method === 'POST' && typeof override === 'string' && /^(PUT|PATCH|DELETE)$/i.test(override)) {
-    req.method = override.toUpperCase();
+  if (SAFE_METHODS[req.method]) return next();
+  const origin = req.get('origin');
+  if (origin && origin !== config.appOrigin) throw new HttpError(403, 'Cross-site request refused');
+  if (!origin && !req.get('authorization')?.startsWith('Bearer ') && req.cookies?.kp_at) {
+    throw new HttpError(403, 'Cross-site request refused');
   }
   next();
 });
-app.use(cookieParser());
 
 const api = express.Router();
 

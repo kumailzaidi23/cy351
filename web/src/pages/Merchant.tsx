@@ -42,7 +42,10 @@ export function MerchantPage() {
   };
 
   const createLink = act(() => api('/merchant/payment-links', { method: 'POST', json: { amount: Number(amount), description } }));
-  const saveIban = act(() => api('/merchant/payout-account', { method: 'PUT', json: { payoutIban: iban } }));
+  const saveIban = act(async () => {
+    const currentPassword = prompt('Confirm with your current password to change the payout account');
+    if (currentPassword) await api('/merchant/payout-account', { method: 'PUT', json: { payoutIban: iban, currentPassword } });
+  });
   const refund = (p: Payment) => act(async () => {
     const value = prompt(`Refund amount for payment #${p.id} (max ${p.amount})`, p.amount);
     if (value) await api(`/merchant/payments/${p.id}/refunds`, { method: 'POST', json: { amount: Number(value) } });
