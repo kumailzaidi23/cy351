@@ -5,19 +5,22 @@ import { moveFunds, runInTx } from '../../lib/ledger';
 /**
  * Refunds part or all of a customer's payment from the merchant's wallet.
  *
- * VULN: V17 — each refund is compared with the original payment amount, not with what is
- * still refundable (amount − refundedAmount). Repeated partial refunds of one PKR 10,000
- * payment can pay the customer far more than they paid. The merchant UI hides the Refund
- * button once a payment has any refund, so the flaw is only reachable through the API.
+ * Fix for V17: the payment row is locked for the whole transaction and the refund is checked
+ * against what is still refundable (amount − refundedAmount), so the total of all refunds can
+ * never exceed the payment, however many calls arrive or how they interleave.
  */
 export async function refundPayment(merchantId: number, paymentId: number, amount: Prisma.Decimal, reason?: string) {
   return runInTx(async (tx) => {
+    await tx.$queryRaw`SELECT id FROM payments WHERE id = ${paymentId} FOR UPDATE`;
     const payment = await tx.payment.findUnique({
       where: { id: paymentId },
       include: { merchant: { include: { user: { include: { wallet: true } } } }, transfer: true },
     });
     if (!payment || payment.merchantId !== merchantId) throw notFound('Payment not found');
-    if (amount.greaterThan(payment.amount)) throw new HttpError(422, 'Refund exceeds the payment amount');
+    const refundable = payment.amount.minus(payment.refundedAmount);
+    if (amount.greaterThan(refundable)) {
+      throw new HttpError(422, `Refund exceeds the remaining refundable amount (PKR ${refundable.toFixed(2)})`);
+    }
 
     const merchantWallet = payment.merchant.user.wallet!;
     const transfer = await moveFunds(tx, {
