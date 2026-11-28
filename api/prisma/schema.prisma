@@ -1,4 +1,4 @@
-// Finora data model (Phase 1 skeleton).
+// Finora data model.
 // Tables and columns use snake_case in PostgreSQL; models use camelCase in TypeScript.
 
 generator client {
@@ -36,9 +36,29 @@ enum TransferStatus {
   REVERSED
 }
 
+enum TransferKind {
+  P2P
+  PAYMENT
+  REFUND
+  REVERSAL
+}
+
 enum EntryDirection {
   DEBIT
   CREDIT
+}
+
+enum KycDocType {
+  CNIC_FRONT
+  CNIC_BACK
+  SELFIE
+  UTILITY_BILL
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
 }
 
 model User {
@@ -56,9 +76,12 @@ model User {
   createdAt    DateTime   @default(now()) @map("created_at")
   updatedAt    DateTime   @updatedAt @map("updated_at")
 
-  wallet    Wallet?
-  merchant  MerchantProfile?
-  auditLogs AuditLog[]       @relation("AuditActor")
+  wallet       Wallet?
+  merchant     MerchantProfile?
+  auditLogs    AuditLog[]           @relation("AuditActor")
+  kycDocuments KycDocument[]        @relation("KycOwner")
+  kycReviews   KycDocument[]        @relation("KycReviewer")
+  redemptions  VoucherRedemption[]
 
   @@map("users")
 }
@@ -87,13 +110,17 @@ model MerchantProfile {
   websiteUrl   String?  @map("website_url")
   createdAt    DateTime @default(now()) @map("created_at")
 
-  user User @relation(fields: [userId], references: [id])
+  user         User          @relation(fields: [userId], references: [id])
+  paymentLinks PaymentLink[]
+  payments     Payment[]
+  payouts      Payout[]
 
   @@map("merchant_profiles")
 }
 
 model Transfer {
   id                Int            @id @default(autoincrement())
+  kind              TransferKind   @default(P2P)
   senderWalletId    Int            @map("sender_wallet_id")
   recipientWalletId Int            @map("recipient_wallet_id")
   amount            Decimal        @db.Decimal(14, 2)
@@ -101,12 +128,15 @@ model Transfer {
   status            TransferStatus @default(INITIATED)
   reviewedById      Int?           @map("reviewed_by_id")
   reviewReason      String?        @map("review_reason")
+  disputeReason     String?        @map("dispute_reason")
   createdAt         DateTime       @default(now()) @map("created_at")
   settledAt         DateTime?      @map("settled_at")
 
   senderWallet    Wallet        @relation("SenderWallet", fields: [senderWalletId], references: [id])
   recipientWallet Wallet        @relation("RecipientWallet", fields: [recipientWalletId], references: [id])
   entries         LedgerEntry[]
+  payment         Payment?
+  refund          Refund?
 
   @@index([senderWalletId])
   @@index([recipientWalletId])
@@ -115,6 +145,7 @@ model Transfer {
 }
 
 // Double-entry ledger: every settled transfer writes one DEBIT and one CREDIT row.
+// Cashback and payouts write a single row against the platform float / bank.
 model LedgerEntry {
   id           Int            @id @default(autoincrement())
   walletId     Int            @map("wallet_id")
@@ -130,6 +161,123 @@ model LedgerEntry {
 
   @@index([walletId, createdAt])
   @@map("ledger_entries")
+}
+
+model KycDocument {
+  id           Int          @id @default(autoincrement())
+  userId       Int          @map("user_id")
+  docType      KycDocType   @map("doc_type")
+  cnicNumber   String       @map("cnic_number")
+  issueDate    DateTime?    @map("issue_date") @db.Date
+  originalName String       @map("original_name")
+  storedName   String       @map("stored_name")
+  mimeType     String       @map("mime_type")
+  sizeBytes    Int          @map("size_bytes")
+  status       ReviewStatus @default(PENDING)
+  reviewedById Int?         @map("reviewed_by_id")
+  reviewReason String?      @map("review_reason")
+  createdAt    DateTime     @default(now()) @map("created_at")
+
+  user       User  @relation("KycOwner", fields: [userId], references: [id])
+  reviewedBy User? @relation("KycReviewer", fields: [reviewedById], references: [id])
+
+  @@index([userId])
+  @@index([status])
+  @@map("kyc_documents")
+}
+
+model PaymentLink {
+  id          Int      @id @default(autoincrement())
+  merchantId  Int      @map("merchant_id")
+  code        String   @unique
+  amount      Decimal  @db.Decimal(14, 2)
+  description String
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  merchant MerchantProfile @relation(fields: [merchantId], references: [id])
+  payments Payment[]
+
+  @@map("payment_links")
+}
+
+model Payment {
+  id             Int      @id @default(autoincrement())
+  linkId         Int      @map("link_id")
+  merchantId     Int      @map("merchant_id")
+  payerId        Int      @map("payer_id")
+  transferId     Int      @unique @map("transfer_id")
+  amount         Decimal  @db.Decimal(14, 2)
+  refundedAmount Decimal  @default(0) @map("refunded_amount") @db.Decimal(14, 2)
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  link       PaymentLink         @relation(fields: [linkId], references: [id])
+  merchant   MerchantProfile     @relation(fields: [merchantId], references: [id])
+  transfer   Transfer            @relation(fields: [transferId], references: [id])
+  refunds    Refund[]
+  redemption VoucherRedemption?
+
+  @@index([merchantId])
+  @@map("payments")
+}
+
+model Refund {
+  id         Int      @id @default(autoincrement())
+  paymentId  Int      @map("payment_id")
+  transferId Int      @unique @map("transfer_id")
+  amount     Decimal  @db.Decimal(14, 2)
+  reason     String?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  payment  Payment  @relation(fields: [paymentId], references: [id])
+  transfer Transfer @relation(fields: [transferId], references: [id])
+
+  @@map("refunds")
+}
+
+// Daily settlement of a merchant's wallet balance to the registered payout IBAN.
+model Payout {
+  id         Int      @id @default(autoincrement())
+  merchantId Int      @map("merchant_id")
+  amount     Decimal  @db.Decimal(14, 2)
+  iban       String
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  merchant MerchantProfile @relation(fields: [merchantId], references: [id])
+
+  @@index([merchantId])
+  @@map("payouts")
+}
+
+model Voucher {
+  id              Int      @id @default(autoincrement())
+  code            String   @unique
+  // Cashback percentage of a merchant payment, capped per redemption.
+  percent         Int
+  maxCashback     Decimal  @map("max_cashback") @db.Decimal(14, 2)
+  // Applies to the customer's first N merchant payments.
+  firstNPayments  Int      @map("first_n_payments")
+  active          Boolean  @default(true)
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  redemptions VoucherRedemption[]
+
+  @@map("vouchers")
+}
+
+model VoucherRedemption {
+  id        Int      @id @default(autoincrement())
+  voucherId Int      @map("voucher_id")
+  userId    Int      @map("user_id")
+  paymentId Int      @unique @map("payment_id")
+  amount    Decimal  @db.Decimal(14, 2)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  voucher Voucher @relation(fields: [voucherId], references: [id])
+  user    User    @relation(fields: [userId], references: [id])
+  payment Payment @relation(fields: [paymentId], references: [id])
+
+  @@map("voucher_redemptions")
 }
 
 model AuditLog {

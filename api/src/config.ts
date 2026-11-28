@@ -16,4 +16,11 @@ export const config = {
   otpTtlSeconds: 300,
   // Transfers above this amount wait for compliance review after OTP confirmation.
   reviewThreshold: 100_000,
+
+  // Public origin of the SPA; used to build links in e-mails.
+  appOrigin: process.env.APP_ORIGIN ?? 'http://localhost:8080',
+  // KYC uploads (Docker volume in Compose).
+  uploadDir: process.env.UPLOAD_DIR ?? '/app/uploads',
+  // Daily merchant settlement interval; the admin console can also trigger a run.
+  settlementIntervalMs: 24 * 3600 * 1000,
 } as const;
