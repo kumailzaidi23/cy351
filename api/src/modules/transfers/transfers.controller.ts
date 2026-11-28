@@ -123,7 +123,7 @@ transfersRouter.post('/transfers/:id/confirm', async (req, res) => {
     throw badRequest(`Incorrect OTP. ${MAX_OTP_FAILURES - failures} attempt(s) left.`);
   }
 
-  if (needsReview(t.amount)) {
+  if (await needsReview(t)) {
     const held = await prisma.transfer.update({ where: { id }, data: { status: 'PENDING_REVIEW' } });
     await redis.del(otpKey(id));
     await audit(req, 'TRANSFER_HELD_FOR_REVIEW', { targetType: 'transfer', targetId: id, metadata: { amount: t.amount.toFixed(2) } });
