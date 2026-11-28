@@ -5,7 +5,7 @@ import { prisma } from './db';
 import { redis } from './redis';
 import { errorHandler, notFound } from './lib/http';
 import { requireAuth } from './middleware/auth';
-import { requireStaff } from './middleware/rbac';
+import { requireRole } from './middleware/rbac';
 import { authRouter } from './modules/identity/auth.controller';
 import { profileRouter } from './modules/identity/profile.controller';
 import { walletRouter } from './modules/wallet/transactions.controller';
@@ -55,8 +55,8 @@ api.use(checkoutPublicRouter);
 // derived from their extension, and without authentication.
 api.use('/uploads', express.static(config.uploadDir));
 api.use(requireAuth);
-// VULN: V06 — requireStaff admits merchant and compliance roles (see middleware/rbac.ts).
-api.use('/admin', requireStaff, adminRouter);
+// Explicit allow-list: only the admin role reaches /admin (fix for V06).
+api.use('/admin', requireRole('admin'), adminRouter);
 api.use('/compliance', complianceRouter);
 api.use('/merchant', merchantRouter);
 api.use(walletRouter);
