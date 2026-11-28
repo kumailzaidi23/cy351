@@ -57,9 +57,6 @@ api.get('/health', async (_req, res) => {
 api.use('/auth', authRouter);
 api.use('/auth', resetRouter);
 api.use(checkoutPublicRouter);
-// VULN: V15 — uploaded KYC files are served from the application origin with a Content-Type
-// derived from their extension, and without authentication.
-api.use('/uploads', express.static(config.uploadDir));
 api.use(requireAuth);
 // Explicit allow-list: only the admin role reaches /admin (fix for V06).
 api.use('/admin', requireRole('admin'), adminRouter);

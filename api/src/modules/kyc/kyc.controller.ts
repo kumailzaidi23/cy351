@@ -4,7 +4,8 @@ import { prisma } from '../../db';
 import { audit } from '../../lib/audit';
 import { badRequest, idParam, notFound } from '../../lib/http';
 import { authorize } from '../../lib/authorize';
-import { kycUpload, storedPath } from './upload';
+import path from 'node:path';
+import { kycUpload, storeKycFile, storedPath } from './upload';
 
 export const kycRouter = Router();
 
@@ -17,20 +18,21 @@ const metaSchema = z.object({
 kycRouter.post('/kyc/documents', kycUpload.single('file'), async (req, res) => {
   if (!req.file) throw badRequest('file is required');
   const meta = metaSchema.parse(req.body);
+  const { storedName, mimeType } = await storeKycFile(req.file.buffer);
   const doc = await prisma.kycDocument.create({
     data: {
       userId: req.user!.id,
       docType: meta.docType,
       cnicNumber: meta.cnicNumber,
       issueDate: meta.issueDate,
-      originalName: req.file.originalname,
-      storedName: req.file.filename,
-      mimeType: req.file.mimetype,
+      originalName: path.basename(req.file.originalname).slice(0, 120),
+      storedName,
+      mimeType,
       sizeBytes: req.file.size,
     },
   });
   await audit(req, 'KYC_UPLOADED', { targetType: 'kyc_document', targetId: doc.id, metadata: { docType: doc.docType, name: doc.originalName } });
-  res.status(201).json({ document: doc, url: `/api/v1/uploads/${encodeURI(doc.storedName)}` });
+  res.status(201).json({ document: doc, url: `/api/v1/kyc/documents/${doc.id}/file` });
 });
 
 kycRouter.get('/kyc/documents', async (req, res) => {
@@ -46,5 +48,8 @@ kycRouter.get('/kyc/documents/:id/file', async (req, res) => {
   if (!doc) throw notFound('Document not found');
   authorize(req, [doc.userId], ['compliance']);
   await audit(req, 'KYC_FILE_VIEWED', { targetType: 'kyc_document', targetId: id });
+  res.set('X-Content-Type-Options', 'nosniff');
+  res.set('Content-Security-Policy', "default-src 'none'; sandbox");
+  res.attachment(`kyc-${doc.id}.${doc.storedName.split('.').pop()}`);
   res.type(doc.mimeType).sendFile(storedPath(doc.storedName));
 });
