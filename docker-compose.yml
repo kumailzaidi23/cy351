@@ -52,6 +52,8 @@ services:
       SMTP_HOST: mailpit
       SMTP_PORT: "1025"
       TZ: Asia/Karachi
+      # Required: at least 32 random bytes, kept out of the repository (.env is git-ignored).
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET in .env - see README}
       APP_ORIGIN: http://localhost:8080
       UPLOAD_DIR: /app/uploads
     volumes:

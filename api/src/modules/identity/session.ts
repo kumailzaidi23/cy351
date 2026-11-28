@@ -14,16 +14,12 @@ export interface TokenPair {
 }
 
 export function issueTokens(user: Pick<User, 'id' | 'role' | 'phone'>): TokenPair {
-  const accessToken = jwt.sign({ role: user.role, phone: user.phone }, config.jwtSecret, {
-    subject: String(user.id),
-    expiresIn: config.accessTokenTtl as SignOptions['expiresIn'],
-  });
+  const signOpts = { subject: String(user.id), issuer: config.jwtIssuer, audience: config.jwtAudience, algorithm: 'HS256' } as const;
+  // No role claim: authorisation always reads the role from the database (middleware/auth.ts).
+  const accessToken = jwt.sign({}, config.jwtSecret, { ...signOpts, expiresIn: config.accessTokenTtl as SignOptions['expiresIn'] });
   // VULN: V02 — self-contained refresh JWT with no server-side record (no jti store,
   // rotation or revocation). Logout and password change cannot invalidate it.
-  const refreshToken = jwt.sign({ role: user.role, typ: 'refresh' }, config.jwtSecret, {
-    subject: String(user.id),
-    expiresIn: config.refreshTokenTtl as SignOptions['expiresIn'],
-  });
+  const refreshToken = jwt.sign({ typ: 'refresh' }, config.jwtSecret, { ...signOpts, expiresIn: config.refreshTokenTtl as SignOptions['expiresIn'] });
   return { accessToken, refreshToken };
 }
 

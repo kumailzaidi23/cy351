@@ -1,7 +1,7 @@
 import type { RequestHandler } from 'express';
 import jwt from 'jsonwebtoken';
-import type { Role } from '@prisma/client';
 import { config } from '../config';
+import { prisma } from '../db';
 import { HttpError } from '../lib/http';
 
 export const ACCESS_COOKIE = 'kp_at';
@@ -9,25 +9,36 @@ export const REFRESH_COOKIE = 'kp_rt';
 
 interface AccessClaims {
   sub: string;
-  role: Role;
-  phone?: string;
   typ?: string;
 }
 
-export const requireAuth: RequestHandler = (req, _res, next) => {
+/** Verifies an access token: HS256 only, issuer and audience pinned. Throws on any failure. */
+export function verifyAccess(token: string): AccessClaims {
+  const claims = jwt.verify(token, config.jwtSecret, {
+    algorithms: ['HS256'],
+    issuer: config.jwtIssuer,
+    audience: config.jwtAudience,
+  }) as AccessClaims;
+  if (claims.typ === 'refresh') throw new Error('refresh token used as access token');
+  return claims;
+}
+
+export const requireAuth: RequestHandler = async (req, _res, next) => {
   // `Authorization: Bearer` for API clients, otherwise the SPA's httpOnly cookie.
   const header = req.get('authorization');
   const token = header?.startsWith('Bearer ') ? header.slice(7).trim() : req.cookies?.[ACCESS_COOKIE];
   if (!token) throw new HttpError(401, 'Authentication required');
+  let claims: AccessClaims;
   try {
-    // VULN: V01 — verified with the weak hard-coded secret and no pinned `algorithms` list.
-    const claims = jwt.verify(token, config.jwtSecret) as AccessClaims;
-    if (claims.typ === 'refresh') throw new Error('refresh token used as access token');
-    // VULN: V01 — role is trusted from the token claim; the database is never consulted,
-    // so a forged `role: "admin"` token (or a stale token after demotion) keeps its privileges.
-    req.user = { id: Number(claims.sub), role: claims.role, phone: claims.phone };
+    claims = verifyAccess(token);
   } catch {
     throw new HttpError(401, 'Invalid or expired token');
   }
+  // Role and status come from the database on every request, so a demotion or freeze takes
+  // effect immediately and the token carries no authority of its own.
+  const user = await prisma.user.findUnique({ where: { id: Number(claims.sub) }, select: { id: true, role: true, phone: true, status: true } });
+  if (!user) throw new HttpError(401, 'Invalid or expired token');
+  if (user.status === 'FROZEN') throw new HttpError(403, 'Account is frozen. Contact support.');
+  req.user = { id: user.id, role: user.role, phone: user.phone };
   next();
 };

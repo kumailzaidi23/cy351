@@ -89,9 +89,9 @@ authRouter.post('/login', async (req, res) => {
 authRouter.post('/refresh', async (req, res) => {
   const token: string | undefined = req.body?.refreshToken ?? req.cookies?.[REFRESH_COOKIE];
   if (!token) throw badRequest('refreshToken required');
-  let claims: { sub: string; role: string; typ?: string };
+  let claims: { sub: string; typ?: string };
   try {
-    claims = jwt.verify(token, config.jwtSecret) as typeof claims;
+    claims = jwt.verify(token, config.jwtSecret, { algorithms: ['HS256'], issuer: config.jwtIssuer, audience: config.jwtAudience }) as typeof claims;
   } catch {
     throw new HttpError(401, 'Invalid refresh token');
   }

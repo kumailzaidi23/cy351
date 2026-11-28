@@ -1,3 +1,12 @@
+// Fail fast at start-up rather than run with a guessable signing key (fix for V01).
+function jwtSecret(): string {
+  const s = process.env.JWT_SECRET ?? '';
+  if (Buffer.byteLength(s) < 32) {
+    throw new Error('JWT_SECRET must be set to at least 32 random bytes (see README: "Run locally").');
+  }
+  return s;
+}
+
 export const config = {
   port: Number(process.env.PORT ?? 4000),
   databaseUrl: process.env.DATABASE_URL ?? '',
@@ -6,9 +15,10 @@ export const config = {
   smtpPort: Number(process.env.SMTP_PORT ?? 1025),
   mailFrom: process.env.MAIL_FROM ?? 'Finora <no-reply@finora.local>',
 
-  // VULN: V01 — short, dictionary-word HS256 secret hard-coded in source instead of
-  // a 256-bit random value from the environment. Crackable offline from any issued token.
-  jwtSecret: 'secret123',
+  // HS256 key from the environment, at least 256 bits. Tokens are bound to issuer/audience.
+  jwtSecret: jwtSecret(),
+  jwtIssuer: 'finora',
+  jwtAudience: 'finora-api',
   accessTokenTtl: '15m',
   // VULN: V02 — refresh tokens are stateless 30-day JWTs; nothing is stored server-side.
   refreshTokenTtl: '30d',
