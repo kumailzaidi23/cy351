@@ -2,6 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { prisma } from '../../db';
 import { idParam, notFound } from '../../lib/http';
+import { authorize } from '../../lib/authorize';
 import { searchStatement } from './search.repo';
 
 export const walletRouter = Router();
@@ -48,8 +49,7 @@ walletRouter.get('/transactions/export.csv', async (req, res) => {
 // Transaction receipt, linked from statements and from e-mail notifications.
 walletRouter.get('/transactions/:id', async (req, res) => {
   const id = idParam(req);
-  // VULN: V05 — BOLA. Looked up by sequential transfer id only; the caller is never checked
-  // against the sender or recipient wallet, so any user can read any transfer receipt.
+  // Only the sender, the recipient, compliance and admin may read a receipt (fix for V05).
   const transfer = await prisma.transfer.findUnique({
     where: { id },
     include: {
@@ -59,5 +59,6 @@ walletRouter.get('/transactions/:id', async (req, res) => {
     },
   });
   if (!transfer) throw notFound('Transaction not found');
+  authorize(req, [transfer.senderWallet.user.id, transfer.recipientWallet.user.id], ['compliance', 'admin']);
   res.json({ transaction: transfer });
 });

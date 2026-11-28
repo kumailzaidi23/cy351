@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { prisma } from '../../db';
 import { audit } from '../../lib/audit';
 import { badRequest, idParam, notFound } from '../../lib/http';
+import { authorize } from '../../lib/authorize';
 import { kycUpload, storedPath } from './upload';
 
 export const kycRouter = Router();
@@ -40,9 +41,10 @@ kycRouter.get('/kyc/documents', async (req, res) => {
 // Used by the owner's KYC page and by compliance officers reviewing a submission.
 kycRouter.get('/kyc/documents/:id/file', async (req, res) => {
   const id = idParam(req);
-  // VULN: V05 — BOLA. Sequential id, no check that the caller owns the document or is a
-  // compliance officer. Any signed-in user can download every CNIC scan and selfie.
+  // Owner or compliance only (fix for V05); admins do not need identity documents.
   const doc = await prisma.kycDocument.findUnique({ where: { id } });
   if (!doc) throw notFound('Document not found');
+  authorize(req, [doc.userId], ['compliance']);
+  await audit(req, 'KYC_FILE_VIEWED', { targetType: 'kyc_document', targetId: id });
   res.type(doc.mimeType).sendFile(storedPath(doc.storedName));
 });
