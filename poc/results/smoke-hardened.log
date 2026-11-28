@@ -1,0 +1,19 @@
+PASS  every role can sign in and load /me
+PASS  recipient lookup shows a name  (Fatima R.)
+PASS  small P2P transfer settles with the e-mailed OTP
+PASS  statement search and sort by amount
+PASS  statement CSV export
+PASS  own receipt readable
+PASS  profile name change
+PASS  KYC: upload a PNG, owner can download it
+PASS  compliance: open and approve the KYC document
+PASS  high-value transfer is held, then approved by an officer
+PASS  dispute and reversal
+PASS  merchant creates a payment link
+PASS  customer pays the link with voucher CHAI20
+PASS  merchant partial refund within the paid amount
+PASS  merchant changes payout IBAN (first-party request)
+PASS  admin: voucher campaign and settlement run
+PASS  session refresh and logout
+
+17/17 functional checks passed
