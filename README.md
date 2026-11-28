@@ -5,7 +5,7 @@ Peer-to-peer PKR wallet and merchant settlement platform built in two states:
 - `vulnerable` — complete product with deliberately introduced, documented weaknesses.
 - `hardened` — the same product after the corresponding controls are applied.
 
-> **Lab safety:** the `vulnerable` branch is intentionally insecure. Run it only on the local Docker network. The Compose file binds exposed ports to `127.0.0.1`; do not change that or deploy this branch publicly.
+> **This is the `hardened` branch.** All 18 intentional weaknesses from `vulnerable` are fixed here, one `fix(Vxx)` commit each. The `vulnerable` branch must still only run on the local Docker network; this branch keeps the same `127.0.0.1` port bindings.
 
 ## Team — BSCYS-F23-B
 
@@ -45,14 +45,18 @@ Peer-to-peer PKR wallet and merchant settlement platform built in two states:
 
 Prerequisite: Docker Desktop with Compose.
 
-Use current Chrome, Edge or Firefox. The local lab uses `Secure; SameSite=None` session cookies for the planned cross-site checkout flow; Safari/WebKit may reject those cookies on plain HTTP localhost.
+Use current Chrome, Edge or Firefox. Session cookies are `Secure; SameSite=Lax`; browsers accept Secure cookies on `http://localhost`.
 
 ```powershell
 cd D:\cy351
-git switch vulnerable
+git switch hardened
 Copy-Item .env.example .env
+# Required: set JWT_SECRET in .env to at least 32 random bytes, for example:
+#   [Convert]::ToBase64String((1..48 | % { Get-Random -Max 256 }))
 docker compose up --build
 ```
+
+The API refuses to start without `JWT_SECRET` (fix for V01).
 
 First startup runs the non-exposed migration job, then the API idempotently loads the seed. Open:
 
@@ -88,13 +92,14 @@ Seed extras: payment link `chai-catering` (PKR 10,000) already paid once by Ayes
 Every finding has an automated proof of concept. Requires Node.js 20+ on the host; nothing to install.
 
 ```powershell
-docker compose down -v; docker compose up -d --build   # fresh seed: several PoCs move money
-node poc/run-pocs.mjs vulnerable                       # writes poc/results/vulnerable.json
-node poc/run-pocs.mjs vulnerable V10,V16               # selected findings only
-node poc/c1-setup.mjs                                  # C1: plant the memo payload, then open the review queue as compliance
+docker compose down -v; docker compose up -d --build   # fresh seed
+node poc/run-pocs.mjs hardened                         # same attacks; writes poc/results/hardened.json (0/18 exploited)
+node poc/smoke.mjs                                     # 17 normal business flows; must all pass on both branches
+node poc/c1-setup.mjs                                  # C1: plant the memo payload, open the review queue as compliance,
+node poc/c1-check.mjs <transferId>                     #     then confirm the transfer is still PENDING_REVIEW
 ```
 
-Browser proofs (C1 memo-to-money, C3 payout hijack, V12 checkout redirect, V14 cross-origin read, V15 uploaded HTML) use the pages under `poc/attacker/` and `poc/payloads/`. Screenshots from our runs are in `poc/evidence/`.
+Browser proofs (C1, C3, V12, V14, V15) use the pages under `poc/attacker/` and `poc/payloads/`. Screenshots: `poc/evidence/*.png` (vulnerable) and `poc/evidence/hardened-*.png`.
 
 ## API surface
 
@@ -117,32 +122,30 @@ Browser proofs (C1 memo-to-money, C3 payout hijack, V12 checkout redirect, V14 c
 
 The SPA uses httpOnly cookies. External clients may send the returned access token as `Authorization: Bearer <token>`.
 
-## Intentional weaknesses (vulnerable branch)
+## Weaknesses and their fixes
 
-Every planted flaw has a `VULN: Vxx` marker at its code location. All 18 are exploited by `poc/run-pocs.mjs`.
-
-| ID | Category | Weakness |
+| ID | Weakness on `vulnerable` | Fix on `hardened` |
 |---|---|---|
-| V01 | Auth / session | Weak hard-coded HS256 secret; role trusted from the token |
-| V02 | Auth / session | Stateless 30-day refresh JWT survives logout and password reset |
-| V03 | Auth / session | Reset token = base64(userId:minute); no expiry, reusable; e-mail enumeration |
-| V04 | Rate limiting | No attempt limit on login or the 4-digit transfer OTP |
-| V05 | BOLA | Sequential receipts and KYC files readable by any user |
-| V06 | BFLA | Admin guard admits every non-customer role |
-| V07 | Context-based AC | Compliance approve: no maker-checker, no state check |
-| V08 | Mass assignment | `PATCH /me` passes the body to the ORM |
-| V09 | Data exposure | Recipient lookup returns CNIC and password hash |
-| V10 | SQL injection | Raw statement search/sort concatenated into SQL |
-| V11 | Stored XSS | Transfer memo rendered as HTML in the compliance queue |
-| V12 | DOM XSS | Checkout `?return=` assigned to `location.href` |
-| V13 | CSRF | SameSite=None cookie, form bodies, `_method` override, no token on payout IBAN change |
-| V14 | CORS | Any Origin reflected with credentials |
-| V15 | File upload | Client type trusted, original name kept (traversal), served from the app origin |
-| V16 | Race condition | Settlement check-then-act without transaction or lock |
-| V17 | Business logic (API-only) | Refunds checked per call, not cumulatively |
-| V18 | Workflow bypass | Review threshold per transfer, not a rolling aggregate (structuring) |
+| V01 | Weak hard-coded HS256 secret; role trusted from the token | `JWT_SECRET` ≥ 32 bytes from env; algorithms/issuer/audience pinned; role and status loaded from DB per request |
+| V02 | Stateless refresh JWT survives logout and reset | Redis sessions; opaque rotating refresh tokens stored hashed; reuse kills the session; logout/reset/freeze revoke |
+| V03 | Predictable, reusable reset token; e-mail enumeration | 32-byte random token, SHA-256 in Redis, 15-min TTL, single use; generic response |
+| V04 | No attempt limits | Per-account and per-IP login limits; 5 wrong OTPs cancel the transfer; reset-request limits |
+| V05 | BOLA on receipts and KYC files | Shared `authorize()` owner/staff check; 404 on refusal; file views audited |
+| V06 | Admin guard admits all non-customers | `requireRole('admin')` allow-list |
+| V07 | No maker-checker or state check on approve | Only `PENDING_REVIEW`; parties to the transfer refused; conditional claim |
+| V08 | Mass assignment on `PATCH /me` | Strict zod allow-list (fullName, email) |
+| V09 | Lookup returns CNIC and password hash | Masked name only; 30 lookups/hour |
+| V10 | SQL injection in statement search | Tagged `$queryRaw` parameters; allow-listed ORDER BY fragments |
+| V11 | Memo rendered as HTML | Rendered as text with safe links; strict CSP from nginx |
+| V12 | `?return=` → `location.href` | http(s) on the merchant's registered origin only |
+| V13 | CSRF on payout IBAN | SameSite=Lax; JSON only; no `_method`; Origin check on writes; password re-entry + e-mail notice |
+| V14 | CORS reflects any origin | Exact first-party origin only |
+| V15 | Unsafe upload served from the app origin | Magic-byte check (JPEG/PNG/PDF), 5 MB cap, UUID names, no static serving, attachment + nosniff + sandbox CSP |
+| V16 | Settlement race | One transaction; transfer and wallet rows locked; state re-checked; `CHECK (balance >= 0)` |
+| V17 | Refunds not cumulative | Capped at amount − refunded; payment row locked |
+| V18 | Per-transfer review threshold | Rolling 24-hour sender→recipient aggregate |
 
-Chains: **C1** memo-to-money (V11 → V07), **C2** phone number to account takeover (V09 → V05 → V03 → V02), **C3** cross-origin payout hijack (V14 → V13 → settlement).
+Chains C1, C2 and C3 are broken at more than one link. Residual risks and trade-offs are discussed in the report.
 
 ## Branch strategy
 
