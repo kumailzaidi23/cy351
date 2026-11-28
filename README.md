@@ -14,23 +14,19 @@ Peer-to-peer PKR wallet and merchant settlement platform built in two states:
 | Brooj Nasir | 231283 | Team lead | Identity/session, compliance, admin, audit, report integration |
 | Kumail Zaidi | 231351 | Member | Wallet/ledger, transfers, merchant, frontend, infrastructure |
 
-## Phase 1 implementation
+## What the application does
 
-The Week 11 skeleton is live on `vulnerable`:
-
-- registration and login;
-- access JWT + refresh JWT session lifecycle and logout;
-- four roles: customer, merchant, compliance officer and platform admin;
-- wallet balance and searchable statement;
-- recipient lookup and OTP-confirmed P2P transfer workflow;
-- compliance hold for transfers above PKR 100,000;
-- merchant profile, compliance queue and admin user/audit screens;
-- PostgreSQL schema, migration and fictitious seed data;
-- Redis-backed 5-minute transfer OTPs;
-- audit/activity logging;
-- React SPA consumed through an nginx reverse proxy.
-
-Phase 2 adds KYC file upload, payment links, payouts, refunds, vouchers, disputes, compliance decisions and the remaining planned weaknesses.
+| Module | Live functionality |
+|---|---|
+| M1 Identity & session | Registration, login, access + refresh JWT, logout, password reset by e-mail link, 4-digit transfer OTP |
+| M2 Wallet & ledger | PKR wallet per user, double-entry ledger, searchable statement, 90-day CSV export, KYC-tier daily limits |
+| M3 Transfers | P2P transfer by phone, OTP confirmation, compliance hold above PKR 100,000, cancel, dispute, reversal |
+| M4 Merchant | Payment links and hosted checkout (`/pay/:code`), partial refunds, payout IBAN, daily settlement + report |
+| M5 KYC documents | Multipart upload of CNIC front/back, selfie, utility bill with CNIC number and issue date |
+| M6 Compliance | Approve/reject held transfers, reverse disputed transfers, approve/reject KYC (raises tier), freeze/unfreeze |
+| M7 Admin | User role/status/tier/limit management, voucher campaigns, manual settlement run |
+| M8 Vouchers | Cashback codes on a customer's first N merchant payments, booked through the ledger |
+| M9 Audit | Append-only security events; own activity for users, filtered view for compliance, full log for admin |
 
 ## Architecture
 
@@ -43,7 +39,7 @@ Phase 2 adds KYC file upload, payment links, payouts, refunds, vouchers, dispute
 | Primary store | PostgreSQL 16 — users, wallets, ledger, transfers, merchant profiles, audit logs |
 | Ephemeral store | Redis 7 — transfer OTPs |
 | Lab mail | Mailpit — catches OTP e-mails locally |
-| Orchestration | Docker Compose; one-shot migration job plus five runtime services |
+| Orchestration | Docker Compose; one-shot migration job, five runtime services and a lab "attacker" site |
 
 ## Run locally
 
@@ -64,7 +60,8 @@ First startup runs the non-exposed migration job, then the API idempotently load
 |---|---|
 | Finora SPA | http://localhost:8080 |
 | API health | http://localhost:8080/api/v1/health |
-| Mailpit OTP inbox | http://localhost:8025 |
+| Mailpit OTP / reset inbox | http://localhost:8025 |
+| Lab attacker site (PoC pages) | http://localhost:9000 (same *site* as the app, other port) and http://127.0.0.1:9000 (different site) |
 | Direct API (debug) | http://localhost:4000/api/v1 |
 | PostgreSQL (debug) | `localhost:5432`, database/user/password `finora`/`finora`/`finora` |
 
@@ -82,54 +79,70 @@ All identities and financial details are fictitious. Every account uses password
 | Customer | `ayesha@example.pk` or `03001234567` | Ayesha Khan — funded tier-2 wallet |
 | Customer | `usman@example.pk` | Usman Tariq — tier-1 wallet |
 | Customer | `fatima@example.pk` | Fatima Raza — tier-1 wallet |
-| Customer | `ali@example.pk` | Ali Hassan — empty, pending-KYC wallet |
+| Customer | `ali@example.pk` | Ali Hassan — empty, pending-KYC wallet with two KYC documents awaiting review |
 
-## Current API surface
+Seed extras: payment link `chai-catering` (PKR 10,000) already paid once by Ayesha, voucher `CHAI20` (20 % cashback up to PKR 500 on the first 3 payments).
+
+## Proof-of-concept runner
+
+Every finding has an automated proof of concept. Requires Node.js 20+ on the host; nothing to install.
+
+```powershell
+docker compose down -v; docker compose up -d --build   # fresh seed: several PoCs move money
+node poc/run-pocs.mjs vulnerable                       # writes poc/results/vulnerable.json
+node poc/run-pocs.mjs vulnerable V10,V16               # selected findings only
+node poc/c1-setup.mjs                                  # C1: plant the memo payload, then open the review queue as compliance
+```
+
+Browser proofs (C1 memo-to-money, C3 payout hijack, V12 checkout redirect, V14 cross-origin read, V15 uploaded HTML) use the pages under `poc/attacker/` and `poc/payloads/`. Screenshots from our runs are in `poc/evidence/`.
+
+## API surface
 
 | Auth | Method and route | Purpose |
 |---|---|---|
-| Public | `POST /api/v1/auth/register` | Create customer/merchant and wallet |
-| Public | `POST /api/v1/auth/login` | Issue access + refresh tokens |
-| Public | `POST /api/v1/auth/refresh` | Refresh access token |
-| Public | `POST /api/v1/auth/logout` | Clear session cookies |
-| Any role | `GET /api/v1/me` | Own profile and wallet |
-| Any role | `PATCH /api/v1/me` | Update profile |
-| Any role | `GET /api/v1/me/activity` | Own activity log |
+| Public | `POST /api/v1/auth/register`, `/login`, `/refresh`, `/logout` | Account and session lifecycle |
+| Public | `POST /api/v1/auth/forgot-password`, `/reset-password` | Password reset by e-mailed link |
+| Public | `GET /api/v1/checkout/:code` | Payment-link details for the checkout page |
+| Public | `GET /api/v1/uploads/:file` | Uploaded KYC files (V15) |
+| Any role | `GET`/`PATCH /api/v1/me`, `GET /api/v1/me/activity` | Profile and own activity |
 | Any role | `GET /api/v1/users/lookup?phone=` | Resolve transfer recipient |
 | Any role | `GET /api/v1/wallets/me` | Wallet balance |
-| Any role | `GET /api/v1/transactions?q=&sort=&dir=&page=` | Statement search |
-| Any role | `GET /api/v1/transactions/:id` | Transaction receipt |
-| Any role | `POST /api/v1/transfers` | Start transfer and send OTP |
-| Any role | `POST /api/v1/transfers/:id/confirm` | Confirm or hold transfer |
-| Any role | `POST /api/v1/transfers/:id/cancel` | Cancel pending transfer |
-| Any role | `GET /api/v1/transfers` / `GET /api/v1/transfers/:id` | Own transfers |
-| Merchant | `GET /api/v1/merchant/profile` | Merchant profile |
-| Compliance | `GET /api/v1/compliance/queue` | Held high-value transfers |
-| Staff guard | `GET /api/v1/admin/users` | User administration list |
-| Staff guard | `PATCH /api/v1/admin/users/:id` | Role, status, tier and limit |
-| Staff guard | `GET /api/v1/admin/audit-logs` | Full audit log |
+| Any role | `GET /api/v1/transactions?q=&sort=&dir=&page=`, `/transactions/export.csv`, `/transactions/:id` | Statement, CSV, receipt |
+| Any role | `POST /api/v1/transfers`, `/transfers/:id/confirm`, `/cancel`, `/dispute`; `GET /transfers[/:id]` | Transfer workflow |
+| Any role | `POST /api/v1/kyc/documents` (multipart), `GET /kyc/documents`, `GET /kyc/documents/:id/file` | KYC upload and download |
+| Customer | `POST /api/v1/checkout/:code/pay` | Pay a link from the wallet, optional voucher |
+| Merchant | `GET /merchant/profile`, `GET`/`POST /merchant/payment-links`, `GET /merchant/payments`, `POST /merchant/payments/:id/refunds`, `PUT /merchant/payout-account`, `GET /merchant/settlements` | Merchant console |
+| Compliance | `GET /compliance/queue`, `POST /compliance/transfers/:id/approve` and `/reject`, `GET /compliance/disputes`, `POST /compliance/transfers/:id/reverse`, `GET /compliance/kyc`, `POST /compliance/kyc/:id/decision`, `GET /compliance/users`, `POST /compliance/users/:id/freeze`, `GET /compliance/audit-logs` | Review and AML work |
+| Staff guard | `GET /admin/users`, `PATCH /admin/users/:id`, `GET /admin/audit-logs`, `GET`/`POST`/`PATCH /admin/vouchers`, `POST /admin/settlements/run` | Administration |
 
 The SPA uses httpOnly cookies. External clients may send the returned access token as `Authorization: Bearer <token>`.
 
-## Intentional weaknesses already live
+## Intentional weaknesses (vulnerable branch)
 
-Every planted flaw has a `VULN: Vxx` marker at its code location.
+Every planted flaw has a `VULN: Vxx` marker at its code location. All 18 are exploited by `poc/run-pocs.mjs`.
 
-| ID | Skeleton location |
-|---|---|
-| V01 | Weak hard-coded HS256 secret; token role trusted without DB lookup |
-| V02 | Stateless, reusable 30-day refresh JWT; logout only clears cookies |
-| V04 | No login or four-digit transfer-OTP rate limit / attempt counter |
-| V05 | BOLA on sequential `GET /transactions/:id` receipts |
-| V06 | Admin guard admits every non-customer role |
-| V08 | Mass assignment on `PATCH /me` |
-| V09 | Recipient lookup exposes the complete user row, including password hash and CNIC |
-| V10 | PostgreSQL injection in raw statement search/filter/sort |
-| V11 | Stored XSS sink in the compliance queue's transfer memo |
-| V14 | Credentialed CORS reflects any Origin |
-| V16 | Check-then-act transfer settlement without transaction, lock or idempotency |
+| ID | Category | Weakness |
+|---|---|---|
+| V01 | Auth / session | Weak hard-coded HS256 secret; role trusted from the token |
+| V02 | Auth / session | Stateless 30-day refresh JWT survives logout and password reset |
+| V03 | Auth / session | Reset token = base64(userId:minute); no expiry, reusable; e-mail enumeration |
+| V04 | Rate limiting | No attempt limit on login or the 4-digit transfer OTP |
+| V05 | BOLA | Sequential receipts and KYC files readable by any user |
+| V06 | BFLA | Admin guard admits every non-customer role |
+| V07 | Context-based AC | Compliance approve: no maker-checker, no state check |
+| V08 | Mass assignment | `PATCH /me` passes the body to the ORM |
+| V09 | Data exposure | Recipient lookup returns CNIC and password hash |
+| V10 | SQL injection | Raw statement search/sort concatenated into SQL |
+| V11 | Stored XSS | Transfer memo rendered as HTML in the compliance queue |
+| V12 | DOM XSS | Checkout `?return=` assigned to `location.href` |
+| V13 | CSRF | SameSite=None cookie, form bodies, `_method` override, no token on payout IBAN change |
+| V14 | CORS | Any Origin reflected with credentials |
+| V15 | File upload | Client type trusted, original name kept (traversal), served from the app origin |
+| V16 | Race condition | Settlement check-then-act without transaction or lock |
+| V17 | Business logic (API-only) | Refunds checked per call, not cumulatively |
+| V18 | Workflow bypass | Review threshold per transfer, not a rolling aggregate (structuring) |
 
-These are intentional lab conditions, not accidental omissions. The hardened branch will contain the clean-cut controls and proof that the same requests fail.
+Chains: **C1** memo-to-money (V11 → V07), **C2** phone number to account takeover (V09 → V05 → V03 → V02), **C3** cross-origin payout hijack (V14 → V13 → settlement).
 
 ## Branch strategy
 
@@ -145,9 +158,10 @@ Use small conventional commits. Each member reviews the other's module and must 
 ## Repository layout
 
 ```text
-api/                  Express API, Prisma schema/migration/seed
+api/                  Express API, Prisma schema/migrations/seed
 web/                  React SPA and nginx configuration
-docker-compose.yml    PostgreSQL, Redis, Mailpit, API and web
+poc/                  Proof-of-concept runner, attacker pages, payloads, results and screenshots
+docker-compose.yml    PostgreSQL, Redis, Mailpit, API, web and the lab attacker site
 .env.example          Non-secret local defaults
 ```
 
