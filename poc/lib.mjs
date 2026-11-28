@@ -15,6 +15,12 @@ export const PEOPLE = {
   fatima: 'fatima@example.pk',
   ali: 'ali@example.pk',
 };
+/** Every http() call is appended here, tagged with the finding being run (set by run-pocs.mjs).
+ *  The runner saves it as poc/results/<label>-http.json: the raw requests and responses behind
+ *  each result, used for the evidence panels in the reports. */
+export const trace = { id: null, log: [] };
+const KEEP_REQ = ['authorization', 'cookie', 'origin', 'content-type'];
+const KEEP_RES = ['content-type', 'access-control-allow-origin', 'access-control-allow-credentials', 'content-security-policy', 'content-disposition', 'x-content-type-options', 'retry-after'];
 
 /** One HTTP call. Returns { status, headers, body, ms }. Never throws on HTTP errors. */
 export async function http(method, path, { token, json, form, headers = {}, raw } = {}) {
@@ -29,9 +35,17 @@ export async function http(method, path, { token, json, form, headers = {}, raw 
   const text = await res.text();
   let parsed = text;
   try { parsed = JSON.parse(text); } catch { /* keep text */ }
-  return { status: res.status, headers: Object.fromEntries(res.headers), setCookie: res.headers.getSetCookie?.() ?? [], body: parsed, ms: Date.now() - t0 };
+  const out = { status: res.status, headers: Object.fromEntries(res.headers), setCookie: res.headers.getSetCookie?.() ?? [], body: parsed, ms: Date.now() - t0 };
+  const reqHeaders = Object.fromEntries(Object.entries(h).filter(([k]) => KEEP_REQ.includes(k.toLowerCase())));
+  const resHeaders = Object.fromEntries(Object.entries(out.headers).filter(([k]) => KEEP_RES.includes(k)));
+  if (out.setCookie.length) resHeaders['set-cookie'] = out.setCookie;
+  trace.log.push({
+    id: trace.id, method, path: path.replace(BASE, ''), reqHeaders,
+    reqBody: form ? '(multipart form)' : (json ?? raw ?? null),
+    status: out.status, resHeaders, resBody: typeof parsed === 'string' ? parsed.slice(0, 4000) : parsed, ms: out.ms,
+  });
+  return out;
 }
-
 const sessions = new Map();
 export async function login(who, password = PASSWORD) {
   const r = await http('POST', '/auth/login', { json: { identifier: PEOPLE[who] ?? who, password } });

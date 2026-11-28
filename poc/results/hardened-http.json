@@ -1,0 +1,2385 @@
+{
+  "V09": {
+    "omitted": 0,
+    "exchanges": [
+      {
+        "id": "V09",
+        "method": "POST",
+        "path": "/auth/login",
+        "reqHeaders": {
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "identifier": "usman@example.pk",
+          "password": "Finora@2026"
+        },
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff",
+          "set-cookie": [
+            "kp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI2ODFkNjk4ZS1iZjhiLTRhZTgtOTdjZS1iMWRmMjI3MDMwOWMiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.cRJ-bfg5NgwFPOAV4HQxf7-GUSSkTb4ieMwsOIKUalE; Max-Age=900; Path=/; Expires=Sat, 28 Nov 2026 17:35:45 GMT; HttpOnly; Secure; SameSite=Lax",
+            "kp_rt=GfIFLWKnwh1PV3t5Dq0wAAOED4nX7ycFO9_HV2VhXps; Max-Age=2592000; Path=/api/v1/auth; Expires=Mon, 28 Dec 2026 17:20:45 GMT; HttpOnly; Secure; SameSite=Lax"
+          ]
+        },
+        "resBody": {
+          "user": {
+            "id": 5,
+            "fullName": "Usman Tariq",
+            "phone": "03111234567",
+            "email": "usman@example.pk",
+            "role": "customer",
+            "status": "ACTIVE",
+            "kycTier": 1,
+            "dailyLimit": "100000",
+            "createdAt": "2026-11-16T17:20:41.110Z",
+            "wallet": {
+              "id": 5,
+              "currency": "PKR",
+              "balance": "44450"
+            }
+          },
+          "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI2ODFkNjk4ZS1iZjhiLTRhZTgtOTdjZS1iMWRmMjI3MDMwOWMiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.cRJ-bfg5NgwFPOAV4HQxf7-GUSSkTb4ieMwsOIKUalE",
+          "refreshToken": "GfIFLWKnwh1PV3t5Dq0wAAOED4nX7ycFO9_HV2VhXps"
+        },
+        "ms": 188
+      },
+      {
+        "id": "V09",
+        "method": "GET",
+        "path": "/users/lookup?phone=03211234567",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI2ODFkNjk4ZS1iZjhiLTRhZTgtOTdjZS1iMWRmMjI3MDMwOWMiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.cRJ-bfg5NgwFPOAV4HQxf7-GUSSkTb4ieMwsOIKUalE"
+        },
+        "reqBody": null,
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "user": {
+            "fullName": "Fatima R."
+          }
+        },
+        "ms": 14
+      }
+    ]
+  },
+  "V01": {
+    "omitted": 0,
+    "exchanges": [
+      {
+        "id": "V01",
+        "method": "POST",
+        "path": "/auth/login",
+        "reqHeaders": {
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "identifier": "usman@example.pk",
+          "password": "Finora@2026"
+        },
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff",
+          "set-cookie": [
+            "kp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI0ZGZkZjYxNi1hZjk1LTQ5NWUtOGU4Ny03NzkwZGFmNjBkZmIiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.qj1uxld_-ps2TjuhzKDcDejHoUg4b9KgHcMf7eKFPrY; Max-Age=900; Path=/; Expires=Sat, 28 Nov 2026 17:35:45 GMT; HttpOnly; Secure; SameSite=Lax",
+            "kp_rt=I80LTVGRrCBJNlBSx0K2YAiz8iDupLvqsClW3sUno3I; Max-Age=2592000; Path=/api/v1/auth; Expires=Mon, 28 Dec 2026 17:20:45 GMT; HttpOnly; Secure; SameSite=Lax"
+          ]
+        },
+        "resBody": {
+          "user": {
+            "id": 5,
+            "fullName": "Usman Tariq",
+            "phone": "03111234567",
+            "email": "usman@example.pk",
+            "role": "customer",
+            "status": "ACTIVE",
+            "kycTier": 1,
+            "dailyLimit": "100000",
+            "createdAt": "2026-11-16T17:20:41.110Z",
+            "wallet": {
+              "id": 5,
+              "currency": "PKR",
+              "balance": "44450"
+            }
+          },
+          "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI0ZGZkZjYxNi1hZjk1LTQ5NWUtOGU4Ny03NzkwZGFmNjBkZmIiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.qj1uxld_-ps2TjuhzKDcDejHoUg4b9KgHcMf7eKFPrY",
+          "refreshToken": "I80LTVGRrCBJNlBSx0K2YAiz8iDupLvqsClW3sUno3I"
+        },
+        "ms": 85
+      }
+    ]
+  },
+  "V06": {
+    "omitted": 0,
+    "exchanges": [
+      {
+        "id": "V06",
+        "method": "POST",
+        "path": "/auth/login",
+        "reqHeaders": {
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "identifier": "merchant@finora.local",
+          "password": "Finora@2026"
+        },
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff",
+          "set-cookie": [
+            "kp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI3NGQxZTJiNS01OTgzLTQ1NjEtOWE3MC00YTc3OWM4OTAwMzgiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.ZYtV4FbpIOOmK-eUklBrv3aZWGg8_EV6TxvVZam3JzA; Max-Age=900; Path=/; Expires=Sat, 28 Nov 2026 17:35:45 GMT; HttpOnly; Secure; SameSite=Lax",
+            "kp_rt=o4eYLXynMTCB_7VXd43P9Lc_NGTNPDGycDq9uslz6_w; Max-Age=2592000; Path=/api/v1/auth; Expires=Mon, 28 Dec 2026 17:20:45 GMT; HttpOnly; Secure; SameSite=Lax"
+          ]
+        },
+        "resBody": {
+          "user": {
+            "id": 3,
+            "fullName": "Bilal Ahmed",
+            "phone": "03000000003",
+            "email": "merchant@finora.local",
+            "role": "merchant",
+            "status": "ACTIVE",
+            "kycTier": 2,
+            "dailyLimit": "1000000",
+            "createdAt": "2026-11-16T17:20:41.094Z",
+            "wallet": {
+              "id": 3,
+              "currency": "PKR",
+              "balance": "311750"
+            }
+          },
+          "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI3NGQxZTJiNS01OTgzLTQ1NjEtOWE3MC00YTc3OWM4OTAwMzgiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.ZYtV4FbpIOOmK-eUklBrv3aZWGg8_EV6TxvVZam3JzA",
+          "refreshToken": "o4eYLXynMTCB_7VXd43P9Lc_NGTNPDGycDq9uslz6_w"
+        },
+        "ms": 82
+      },
+      {
+        "id": "V06",
+        "method": "GET",
+        "path": "/admin/users",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI3NGQxZTJiNS01OTgzLTQ1NjEtOWE3MC00YTc3OWM4OTAwMzgiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.ZYtV4FbpIOOmK-eUklBrv3aZWGg8_EV6TxvVZam3JzA"
+        },
+        "reqBody": null,
+        "status": 403,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Insufficient role"
+        },
+        "ms": 7
+      },
+      {
+        "id": "V06",
+        "method": "GET",
+        "path": "/me",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI3NGQxZTJiNS01OTgzLTQ1NjEtOWE3MC00YTc3OWM4OTAwMzgiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.ZYtV4FbpIOOmK-eUklBrv3aZWGg8_EV6TxvVZam3JzA"
+        },
+        "reqBody": null,
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "user": {
+            "id": 3,
+            "fullName": "Bilal Ahmed",
+            "phone": "03000000003",
+            "email": "merchant@finora.local",
+            "role": "merchant",
+            "status": "ACTIVE",
+            "kycTier": 2,
+            "dailyLimit": "1000000",
+            "createdAt": "2026-11-16T17:20:41.094Z",
+            "wallet": {
+              "id": 3,
+              "currency": "PKR",
+              "balance": "311750"
+            }
+          }
+        },
+        "ms": 8
+      },
+      {
+        "id": "V06",
+        "method": "PATCH",
+        "path": "/admin/users/3",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI3NGQxZTJiNS01OTgzLTQ1NjEtOWE3MC00YTc3OWM4OTAwMzgiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.ZYtV4FbpIOOmK-eUklBrv3aZWGg8_EV6TxvVZam3JzA",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "dailyLimit": 9000000
+        },
+        "status": 403,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Insufficient role"
+        },
+        "ms": 5
+      }
+    ]
+  },
+  "V08": {
+    "omitted": 0,
+    "exchanges": [
+      {
+        "id": "V08",
+        "method": "POST",
+        "path": "/auth/login",
+        "reqHeaders": {
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "identifier": "ali@example.pk",
+          "password": "Finora@2026"
+        },
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff",
+          "set-cookie": [
+            "kp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJjNTM3ZGE1YS0zYjQ0LTQ3M2UtODJhOC1mZDVlMWQyNDhlMjYiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjcifQ.TSpJjZAbvcbuD5Q85qSIz3Y4ZgYpscV1sm68BzfG4wQ; Max-Age=900; Path=/; Expires=Sat, 28 Nov 2026 17:35:45 GMT; HttpOnly; Secure; SameSite=Lax",
+            "kp_rt=whg3hI9AbTUjFAMwDUfEskrP_0f5JvA-ZYWFh4zpBwo; Max-Age=2592000; Path=/api/v1/auth; Expires=Mon, 28 Dec 2026 17:20:45 GMT; HttpOnly; Secure; SameSite=Lax"
+          ]
+        },
+        "resBody": {
+          "user": {
+            "id": 7,
+            "fullName": "Ali Hassan",
+            "phone": "03331234567",
+            "email": "ali@example.pk",
+            "role": "customer",
+            "status": "PENDING_KYC",
+            "kycTier": 0,
+            "dailyLimit": "25000",
+            "createdAt": "2026-11-16T17:20:41.125Z",
+            "wallet": {
+              "id": 7,
+              "currency": "PKR",
+              "balance": "0"
+            }
+          },
+          "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJjNTM3ZGE1YS0zYjQ0LTQ3M2UtODJhOC1mZDVlMWQyNDhlMjYiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjcifQ.TSpJjZAbvcbuD5Q85qSIz3Y4ZgYpscV1sm68BzfG4wQ",
+          "refreshToken": "whg3hI9AbTUjFAMwDUfEskrP_0f5JvA-ZYWFh4zpBwo"
+        },
+        "ms": 82
+      },
+      {
+        "id": "V08",
+        "method": "PATCH",
+        "path": "/me",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJjNTM3ZGE1YS0zYjQ0LTQ3M2UtODJhOC1mZDVlMWQyNDhlMjYiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjcifQ.TSpJjZAbvcbuD5Q85qSIz3Y4ZgYpscV1sm68BzfG4wQ",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "fullName": "Ali Hassan",
+          "kycTier": 2,
+          "dailyLimit": 5000000,
+          "status": "ACTIVE"
+        },
+        "status": 400,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Validation failed",
+          "issues": [
+            {
+              "path": "",
+              "message": "Unrecognized keys: \"kycTier\", \"dailyLimit\", \"status\""
+            }
+          ]
+        },
+        "ms": 7
+      },
+      {
+        "id": "V08",
+        "method": "GET",
+        "path": "/me",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJjNTM3ZGE1YS0zYjQ0LTQ3M2UtODJhOC1mZDVlMWQyNDhlMjYiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjcifQ.TSpJjZAbvcbuD5Q85qSIz3Y4ZgYpscV1sm68BzfG4wQ"
+        },
+        "reqBody": null,
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "user": {
+            "id": 7,
+            "fullName": "Ali Hassan",
+            "phone": "03331234567",
+            "email": "ali@example.pk",
+            "role": "customer",
+            "status": "PENDING_KYC",
+            "kycTier": 0,
+            "dailyLimit": "25000",
+            "createdAt": "2026-11-16T17:20:41.125Z",
+            "wallet": {
+              "id": 7,
+              "currency": "PKR",
+              "balance": "0"
+            }
+          }
+        },
+        "ms": 7
+      }
+    ]
+  },
+  "V05": {
+    "omitted": 0,
+    "exchanges": [
+      {
+        "id": "V05",
+        "method": "POST",
+        "path": "/auth/login",
+        "reqHeaders": {
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "identifier": "ayesha@example.pk",
+          "password": "Finora@2026"
+        },
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff",
+          "set-cookie": [
+            "kp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiIyZTY5M2ZhMC0xNjcyLTQ1NzAtOGQxMi0xZTcxYjY4NDNjYmUiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjQifQ.ugQKHB7SwCoabM3O2jfOHVgRt7olkxfmIWSplfYZGx0; Max-Age=900; Path=/; Expires=Sat, 28 Nov 2026 17:35:46 GMT; HttpOnly; Secure; SameSite=Lax",
+            "kp_rt=MUz9RkhF2VQBY45HkmMwmZMS3Kwuh4JdQ4bz6mF-j-8; Max-Age=2592000; Path=/api/v1/auth; Expires=Mon, 28 Dec 2026 17:20:46 GMT; HttpOnly; Secure; SameSite=Lax"
+          ]
+        },
+        "resBody": {
+          "user": {
+            "id": 4,
+            "fullName": "Ayesha Khan",
+            "phone": "03001234567",
+            "email": "ayesha@example.pk",
+            "role": "customer",
+            "status": "ACTIVE",
+            "kycTier": 2,
+            "dailyLimit": "500000",
+            "createdAt": "2026-11-16T17:20:41.102Z",
+            "wallet": {
+              "id": 4,
+              "currency": "PKR",
+              "balance": "585800"
+            }
+          },
+          "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiIyZTY5M2ZhMC0xNjcyLTQ1NzAtOGQxMi0xZTcxYjY4NDNjYmUiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjQifQ.ugQKHB7SwCoabM3O2jfOHVgRt7olkxfmIWSplfYZGx0",
+          "refreshToken": "MUz9RkhF2VQBY45HkmMwmZMS3Kwuh4JdQ4bz6mF-j-8"
+        },
+        "ms": 82
+      },
+      {
+        "id": "V05",
+        "method": "GET",
+        "path": "/transactions/2",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiIyZTY5M2ZhMC0xNjcyLTQ1NzAtOGQxMi0xZTcxYjY4NDNjYmUiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjQifQ.ugQKHB7SwCoabM3O2jfOHVgRt7olkxfmIWSplfYZGx0"
+        },
+        "reqBody": null,
+        "status": 404,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Not found"
+        },
+        "ms": 11
+      },
+      {
+        "id": "V05",
+        "method": "GET",
+        "path": "/kyc/documents/4/file",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiIyZTY5M2ZhMC0xNjcyLTQ1NzAtOGQxMi0xZTcxYjY4NDNjYmUiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjQifQ.ugQKHB7SwCoabM3O2jfOHVgRt7olkxfmIWSplfYZGx0"
+        },
+        "reqBody": null,
+        "status": 404,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Not found"
+        },
+        "ms": 9
+      }
+    ]
+  },
+  "V02": {
+    "omitted": 0,
+    "exchanges": [
+      {
+        "id": "V02",
+        "method": "POST",
+        "path": "/auth/login",
+        "reqHeaders": {
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "identifier": "fatima@example.pk",
+          "password": "Finora@2026"
+        },
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff",
+          "set-cookie": [
+            "kp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiIwNzg2MjFjNi1lY2Y1LTQ3MzAtOTQxMS0xYjgzODBmMGJkZDIiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjYifQ.XcQdGJGBh5q28ONFfEVfk4xQaUZmBMxMNt3Mt7l9E-I; Max-Age=900; Path=/; Expires=Sat, 28 Nov 2026 17:35:46 GMT; HttpOnly; Secure; SameSite=Lax",
+            "kp_rt=rAmfpBzr7WDG8iwvwcPPIx1wjTTjbQKqXIJto59nGlw; Max-Age=2592000; Path=/api/v1/auth; Expires=Mon, 28 Dec 2026 17:20:46 GMT; HttpOnly; Secure; SameSite=Lax"
+          ]
+        },
+        "resBody": {
+          "user": {
+            "id": 6,
+            "fullName": "Fatima Raza",
+            "phone": "03211234567",
+            "email": "fatima@example.pk",
+            "role": "customer",
+            "status": "ACTIVE",
+            "kycTier": 1,
+            "dailyLimit": "100000",
+            "createdAt": "2026-11-16T17:20:41.118Z",
+            "wallet": {
+              "id": 6,
+              "currency": "PKR",
+              "balance": "10500"
+            }
+          },
+          "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiIwNzg2MjFjNi1lY2Y1LTQ3MzAtOTQxMS0xYjgzODBmMGJkZDIiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjYifQ.XcQdGJGBh5q28ONFfEVfk4xQaUZmBMxMNt3Mt7l9E-I",
+          "refreshToken": "rAmfpBzr7WDG8iwvwcPPIx1wjTTjbQKqXIJto59nGlw"
+        },
+        "ms": 82
+      },
+      {
+        "id": "V02",
+        "method": "POST",
+        "path": "/auth/logout",
+        "reqHeaders": {
+          "Cookie": "kp_rt=rAmfpBzr7WDG8iwvwcPPIx1wjTTjbQKqXIJto59nGlw",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiIwNzg2MjFjNi1lY2Y1LTQ3MzAtOTQxMS0xYjgzODBmMGJkZDIiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjYifQ.XcQdGJGBh5q28ONFfEVfk4xQaUZmBMxMNt3Mt7l9E-I"
+        },
+        "reqBody": null,
+        "status": 204,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "x-content-type-options": "nosniff",
+          "set-cookie": [
+            "kp_at=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax",
+            "kp_rt=; Path=/api/v1/auth; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly; Secure; SameSite=Lax"
+          ]
+        },
+        "resBody": "",
+        "ms": 7
+      },
+      {
+        "id": "V02",
+        "method": "POST",
+        "path": "/auth/refresh",
+        "reqHeaders": {
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "refreshToken": "rAmfpBzr7WDG8iwvwcPPIx1wjTTjbQKqXIJto59nGlw"
+        },
+        "status": 401,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Invalid refresh token"
+        },
+        "ms": 5
+      }
+    ]
+  },
+  "V14": {
+    "omitted": 0,
+    "exchanges": [
+      {
+        "id": "V14",
+        "method": "GET",
+        "path": "/me",
+        "reqHeaders": {
+          "Origin": "http://127.0.0.1:9000",
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiIyZTY5M2ZhMC0xNjcyLTQ1NzAtOGQxMi0xZTcxYjY4NDNjYmUiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjQifQ.ugQKHB7SwCoabM3O2jfOHVgRt7olkxfmIWSplfYZGx0"
+        },
+        "reqBody": null,
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "user": {
+            "id": 4,
+            "fullName": "Ayesha Khan",
+            "phone": "03001234567",
+            "email": "ayesha@example.pk",
+            "role": "customer",
+            "status": "ACTIVE",
+            "kycTier": 2,
+            "dailyLimit": "500000",
+            "createdAt": "2026-11-16T17:20:41.102Z",
+            "wallet": {
+              "id": 4,
+              "currency": "PKR",
+              "balance": "585800"
+            }
+          }
+        },
+        "ms": 7
+      }
+    ]
+  },
+  "C2": {
+    "omitted": 0,
+    "exchanges": [
+      {
+        "id": "C2",
+        "method": "GET",
+        "path": "/users/lookup?phone=03211234567",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI0ZGZkZjYxNi1hZjk1LTQ5NWUtOGU4Ny03NzkwZGFmNjBkZmIiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.qj1uxld_-ps2TjuhzKDcDejHoUg4b9KgHcMf7eKFPrY"
+        },
+        "reqBody": null,
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "user": {
+            "fullName": "Fatima R."
+          }
+        },
+        "ms": 6
+      }
+    ]
+  },
+  "V03": {
+    "omitted": 0,
+    "exchanges": [
+      {
+        "id": "V03",
+        "method": "POST",
+        "path": "/auth/forgot-password",
+        "reqHeaders": {
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "email": "usman@example.pk"
+        },
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "message": "If an account uses this e-mail, a reset link has been sent"
+        },
+        "ms": 32
+      },
+      {
+        "id": "V03",
+        "method": "POST",
+        "path": "/auth/forgot-password",
+        "reqHeaders": {
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "email": "nobody@example.pk"
+        },
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "message": "If an account uses this e-mail, a reset link has been sent"
+        },
+        "ms": 5
+      }
+    ]
+  },
+  "V16": {
+    "omitted": 9,
+    "exchanges": [
+      {
+        "id": "V16",
+        "method": "POST",
+        "path": "/auth/login",
+        "reqHeaders": {
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "identifier": "fatima@example.pk",
+          "password": "Finora@2026"
+        },
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff",
+          "set-cookie": [
+            "kp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJkZTBlMWY3ZS1mMTA4LTQ3ZjEtYTExMS1jYWNhYTJiYTdmMmQiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjYifQ.lewdc3F70LHRQhOhSZ5tHrgWwavTM6okkHOZ5lXSu94; Max-Age=900; Path=/; Expires=Sat, 28 Nov 2026 17:35:46 GMT; HttpOnly; Secure; SameSite=Lax",
+            "kp_rt=6bEHsVdVbwEYBQrG8-fndPduN10wsBAHTbw0wOWUn60; Max-Age=2592000; Path=/api/v1/auth; Expires=Mon, 28 Dec 2026 17:20:46 GMT; HttpOnly; Secure; SameSite=Lax"
+          ]
+        },
+        "resBody": {
+          "user": {
+            "id": 6,
+            "fullName": "Fatima Raza",
+            "phone": "03211234567",
+            "email": "fatima@example.pk",
+            "role": "customer",
+            "status": "ACTIVE",
+            "kycTier": 1,
+            "dailyLimit": "100000",
+            "createdAt": "2026-11-16T17:20:41.118Z",
+            "wallet": {
+              "id": 6,
+              "currency": "PKR",
+              "balance": "10500"
+            }
+          },
+          "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJkZTBlMWY3ZS1mMTA4LTQ3ZjEtYTExMS1jYWNhYTJiYTdmMmQiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjYifQ.lewdc3F70LHRQhOhSZ5tHrgWwavTM6okkHOZ5lXSu94",
+          "refreshToken": "6bEHsVdVbwEYBQrG8-fndPduN10wsBAHTbw0wOWUn60"
+        },
+        "ms": 84
+      },
+      {
+        "id": "V16",
+        "method": "GET",
+        "path": "/wallets/me",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJkZTBlMWY3ZS1mMTA4LTQ3ZjEtYTExMS1jYWNhYTJiYTdmMmQiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjYifQ.lewdc3F70LHRQhOhSZ5tHrgWwavTM6okkHOZ5lXSu94"
+        },
+        "reqBody": null,
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "wallet": {
+            "id": 6,
+            "currency": "PKR",
+            "balance": "10500"
+          }
+        },
+        "ms": 7
+      },
+      {
+        "id": "V16",
+        "method": "POST",
+        "path": "/transfers",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJkZTBlMWY3ZS1mMTA4LTQ3ZjEtYTExMS1jYWNhYTJiYTdmMmQiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjYifQ.lewdc3F70LHRQhOhSZ5tHrgWwavTM6okkHOZ5lXSu94",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "recipientPhone": "03331234567",
+          "amount": 9000,
+          "memo": "race"
+        },
+        "status": 201,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "transfer": {
+            "id": 9,
+            "kind": "P2P",
+            "senderWalletId": 6,
+            "recipientWalletId": 7,
+            "amount": "9000",
+            "memo": "race",
+            "status": "PENDING_OTP",
+            "reviewedById": null,
+            "reviewReason": null,
+            "disputeReason": null,
+            "createdAt": "2026-11-28T17:20:46.337Z",
+            "settledAt": null
+          },
+          "recipient": {
+            "fullName": "Ali Hassan"
+          },
+          "otpSentTo": "fatima@example.pk"
+        },
+        "ms": 31
+      },
+      {
+        "id": "V16",
+        "method": "POST",
+        "path": "/transfers/9/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJkZTBlMWY3ZS1mMTA4LTQ3ZjEtYTExMS1jYWNhYTJiYTdmMmQiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjYifQ.lewdc3F70LHRQhOhSZ5tHrgWwavTM6okkHOZ5lXSu94",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "0845"
+        },
+        "status": 409,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Transfer is SETTLED"
+        },
+        "ms": 69
+      },
+      {
+        "id": "V16",
+        "method": "POST",
+        "path": "/transfers/9/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJkZTBlMWY3ZS1mMTA4LTQ3ZjEtYTExMS1jYWNhYTJiYTdmMmQiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjYifQ.lewdc3F70LHRQhOhSZ5tHrgWwavTM6okkHOZ5lXSu94",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "0845"
+        },
+        "status": 409,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Transfer is SETTLED"
+        },
+        "ms": 70
+      },
+      {
+        "id": "V16",
+        "method": "POST",
+        "path": "/transfers/9/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJkZTBlMWY3ZS1mMTA4LTQ3ZjEtYTExMS1jYWNhYTJiYTdmMmQiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjYifQ.lewdc3F70LHRQhOhSZ5tHrgWwavTM6okkHOZ5lXSu94",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "0845"
+        },
+        "status": 409,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Transfer is SETTLED"
+        },
+        "ms": 72
+      },
+      {
+        "id": "V16",
+        "method": "POST",
+        "path": "/transfers/9/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJkZTBlMWY3ZS1mMTA4LTQ3ZjEtYTExMS1jYWNhYTJiYTdmMmQiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjYifQ.lewdc3F70LHRQhOhSZ5tHrgWwavTM6okkHOZ5lXSu94",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "0845"
+        },
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "transfer": {
+            "id": 9,
+            "kind": "P2P",
+            "senderWalletId": 6,
+            "recipientWalletId": 7,
+            "amount": "9000",
+            "memo": "race",
+            "status": "SETTLED",
+            "reviewedById": null,
+            "reviewReason": null,
+            "disputeReason": null,
+            "createdAt": "2026-11-28T17:20:46.337Z",
+            "settledAt": "2026-11-28T17:20:46.422Z"
+          }
+        },
+        "ms": 82
+      },
+      {
+        "id": "V16",
+        "method": "POST",
+        "path": "/transfers/9/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJkZTBlMWY3ZS1mMTA4LTQ3ZjEtYTExMS1jYWNhYTJiYTdmMmQiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjYifQ.lewdc3F70LHRQhOhSZ5tHrgWwavTM6okkHOZ5lXSu94",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "0845"
+        },
+        "status": 409,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Transfer is SETTLED"
+        },
+        "ms": 83
+      },
+      {
+        "id": "V16",
+        "method": "POST",
+        "path": "/transfers/9/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJkZTBlMWY3ZS1mMTA4LTQ3ZjEtYTExMS1jYWNhYTJiYTdmMmQiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjYifQ.lewdc3F70LHRQhOhSZ5tHrgWwavTM6okkHOZ5lXSu94",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "0845"
+        },
+        "status": 409,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Transfer is SETTLED"
+        },
+        "ms": 84
+      },
+      {
+        "id": "V16",
+        "method": "GET",
+        "path": "/wallets/me",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJkZTBlMWY3ZS1mMTA4LTQ3ZjEtYTExMS1jYWNhYTJiYTdmMmQiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjYifQ.lewdc3F70LHRQhOhSZ5tHrgWwavTM6okkHOZ5lXSu94"
+        },
+        "reqBody": null,
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "wallet": {
+            "id": 6,
+            "currency": "PKR",
+            "balance": "1500"
+          }
+        },
+        "ms": 7
+      },
+      {
+        "id": "V16",
+        "method": "GET",
+        "path": "/transactions/9",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJkZTBlMWY3ZS1mMTA4LTQ3ZjEtYTExMS1jYWNhYTJiYTdmMmQiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjYifQ.lewdc3F70LHRQhOhSZ5tHrgWwavTM6okkHOZ5lXSu94"
+        },
+        "reqBody": null,
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "transaction": {
+            "id": 9,
+            "kind": "P2P",
+            "senderWalletId": 6,
+            "recipientWalletId": 7,
+            "amount": "9000",
+            "memo": "race",
+            "status": "SETTLED",
+            "reviewedById": null,
+            "reviewReason": null,
+            "disputeReason": null,
+            "createdAt": "2026-11-28T17:20:46.337Z",
+            "settledAt": "2026-11-28T17:20:46.422Z",
+            "senderWallet": {
+              "id": 6,
+              "user": {
+                "id": 6,
+                "fullName": "Fatima Raza",
+                "phone": "03211234567"
+              }
+            },
+            "recipientWallet": {
+              "id": 7,
+              "user": {
+                "id": 7,
+                "fullName": "Ali Hassan",
+                "phone": "03331234567"
+              }
+            },
+            "entries": [
+              {
+                "id": 18,
+                "walletId": 6,
+                "direction": "DEBIT",
+                "amount": "9000",
+                "balanceAfter": "1500",
+                "createdAt": "2026-11-28T17:20:46.421Z"
+              },
+              {
+                "id": 19,
+                "walletId": 7,
+                "direction": "CREDIT",
+                "amount": "9000",
+                "balanceAfter": "9000",
+                "createdAt": "2026-11-28T17:20:46.421Z"
+              }
+            ]
+          }
+        },
+        "ms": 9
+      }
+    ]
+  },
+  "V10": {
+    "omitted": 0,
+    "exchanges": [
+      {
+        "id": "V10",
+        "method": "GET",
+        "path": "/transactions?sort=(SELECT%201%20FROM%20pg_sleep(2))",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiIyZTY5M2ZhMC0xNjcyLTQ1NzAtOGQxMi0xZTcxYjY4NDNjYmUiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjQifQ.ugQKHB7SwCoabM3O2jfOHVgRt7olkxfmIWSplfYZGx0"
+        },
+        "reqBody": null,
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "page": 1,
+          "transactions": [
+            {
+              "id": 16,
+              "direction": "DEBIT",
+              "amount": "10000.00",
+              "balance_after": "585800.00",
+              "description": "Payment to Bilal Chai Corner",
+              "created_at": "2026-11-26T20:20:41.186Z",
+              "transfer_id": 8,
+              "memo": "Office catering - 40 cups + samosas",
+              "status": "SETTLED",
+              "counterparty": "Bilal Ahmed"
+            },
+            {
+              "id": 12,
+              "direction": "DEBIT",
+              "amount": "1200.00",
+              "balance_after": "595800.00",
+              "description": "Transfer to Bilal Ahmed",
+              "created_at": "2026-11-23T21:20:41.156Z",
+              "transfer_id": 4,
+              "memo": "Catering advance",
+              "status": "SETTLED",
+              "counterparty": "Bilal Ahmed"
+            },
+            {
+              "id": 11,
+              "direction": "CREDIT",
+              "amount": "2000.00",
+              "balance_after": "597000.00",
+              "description": "Transfer from Fatima Raza",
+              "created_at": "2026-11-22T22:20:41.148Z",
+              "transfer_id": 3,
+              "memo": "Eid gift",
+              "status": "SETTLED",
+              "counterparty": "Fatima Raza"
+            },
+            {
+              "id": 6,
+              "direction": "DEBIT",
+              "amount": "5000.00",
+              "balance_after": "595000.00",
+              "description": "Transfer to Usman Tariq",
+              "created_at": "2026-11-20T16:20:41.128Z",
+              "transfer_id": 1,
+              "memo": "Rent share - flat 4B",
+              "status": "SETTLED",
+              "counterparty": "Usman Tariq"
+            },
+            {
+              "id": 3,
+              "direction": "CREDIT",
+              "amount": "600000.00",
+              "balance_after": "600000.00",
+              "description": "Opening balance (bank top-up)",
+              "created_at": "2026-11-18T17:20:41.107Z",
+              "transfer_id": null,
+              "memo": null,
+              "status": null,
+              "counterparty": null
+            }
+          ]
+        },
+        "ms": 10
+      },
+      {
+        "id": "V10",
+        "method": "GET",
+        "path": "/transactions?sort=(CASE%20WHEN%20(1%3D1)%20THEN%20le.amount%20ELSE%20-le.amount%20END)&dir=DESC",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiIyZTY5M2ZhMC0xNjcyLTQ1NzAtOGQxMi0xZTcxYjY4NDNjYmUiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjQifQ.ugQKHB7SwCoabM3O2jfOHVgRt7olkxfmIWSplfYZGx0"
+        },
+        "reqBody": null,
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "page": 1,
+          "transactions": [
+            {
+              "id": 16,
+              "direction": "DEBIT",
+              "amount": "10000.00",
+              "balance_after": "585800.00",
+              "description": "Payment to Bilal Chai Corner",
+              "created_at": "2026-11-26T20:20:41.186Z",
+              "transfer_id": 8,
+              "memo": "Office catering - 40 cups + samosas",
+              "status": "SETTLED",
+              "counterparty": "Bilal Ahmed"
+            },
+            {
+              "id": 12,
+              "direction": "DEBIT",
+              "amount": "1200.00",
+              "balance_after": "595800.00",
+              "description": "Transfer to Bilal Ahmed",
+              "created_at": "2026-11-23T21:20:41.156Z",
+              "transfer_id": 4,
+              "memo": "Catering advance",
+              "status": "SETTLED",
+              "counterparty": "Bilal Ahmed"
+            },
+            {
+              "id": 11,
+              "direction": "CREDIT",
+              "amount": "2000.00",
+              "balance_after": "597000.00",
+              "description": "Transfer from Fatima Raza",
+              "created_at": "2026-11-22T22:20:41.148Z",
+              "transfer_id": 3,
+              "memo": "Eid gift",
+              "status": "SETTLED",
+              "counterparty": "Fatima Raza"
+            },
+            {
+              "id": 6,
+              "direction": "DEBIT",
+              "amount": "5000.00",
+              "balance_after": "595000.00",
+              "description": "Transfer to Usman Tariq",
+              "created_at": "2026-11-20T16:20:41.128Z",
+              "transfer_id": 1,
+              "memo": "Rent share - flat 4B",
+              "status": "SETTLED",
+              "counterparty": "Usman Tariq"
+            },
+            {
+              "id": 3,
+              "direction": "CREDIT",
+              "amount": "600000.00",
+              "balance_after": "600000.00",
+              "description": "Opening balance (bank top-up)",
+              "created_at": "2026-11-18T17:20:41.107Z",
+              "transfer_id": null,
+              "memo": null,
+              "status": null,
+              "counterparty": null
+            }
+          ]
+        },
+        "ms": 8
+      },
+      {
+        "id": "V10",
+        "method": "GET",
+        "path": "/transactions?sort=(CASE%20WHEN%20(1%3D2)%20THEN%20le.amount%20ELSE%20-le.amount%20END)&dir=DESC",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiIyZTY5M2ZhMC0xNjcyLTQ1NzAtOGQxMi0xZTcxYjY4NDNjYmUiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjQifQ.ugQKHB7SwCoabM3O2jfOHVgRt7olkxfmIWSplfYZGx0"
+        },
+        "reqBody": null,
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "page": 1,
+          "transactions": [
+            {
+              "id": 16,
+              "direction": "DEBIT",
+              "amount": "10000.00",
+              "balance_after": "585800.00",
+              "description": "Payment to Bilal Chai Corner",
+              "created_at": "2026-11-26T20:20:41.186Z",
+              "transfer_id": 8,
+              "memo": "Office catering - 40 cups + samosas",
+              "status": "SETTLED",
+              "counterparty": "Bilal Ahmed"
+            },
+            {
+              "id": 12,
+              "direction": "DEBIT",
+              "amount": "1200.00",
+              "balance_after": "595800.00",
+              "description": "Transfer to Bilal Ahmed",
+              "created_at": "2026-11-23T21:20:41.156Z",
+              "transfer_id": 4,
+              "memo": "Catering advance",
+              "status": "SETTLED",
+              "counterparty": "Bilal Ahmed"
+            },
+            {
+              "id": 11,
+              "direction": "CREDIT",
+              "amount": "2000.00",
+              "balance_after": "597000.00",
+              "description": "Transfer from Fatima Raza",
+              "created_at": "2026-11-22T22:20:41.148Z",
+              "transfer_id": 3,
+              "memo": "Eid gift",
+              "status": "SETTLED",
+              "counterparty": "Fatima Raza"
+            },
+            {
+              "id": 6,
+              "direction": "DEBIT",
+              "amount": "5000.00",
+              "balance_after": "595000.00",
+              "description": "Transfer to Usman Tariq",
+              "created_at": "2026-11-20T16:20:41.128Z",
+              "transfer_id": 1,
+              "memo": "Rent share - flat 4B",
+              "status": "SETTLED",
+              "counterparty": "Usman Tariq"
+            },
+            {
+              "id": 3,
+              "direction": "CREDIT",
+              "amount": "600000.00",
+              "balance_after": "600000.00",
+              "description": "Opening balance (bank top-up)",
+              "created_at": "2026-11-18T17:20:41.107Z",
+              "transfer_id": null,
+              "memo": null,
+              "status": null,
+              "counterparty": null
+            }
+          ]
+        },
+        "ms": 8
+      }
+    ]
+  },
+  "V17": {
+    "omitted": 0,
+    "exchanges": [
+      {
+        "id": "V17",
+        "method": "GET",
+        "path": "/merchant/payments",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI3NGQxZTJiNS01OTgzLTQ1NjEtOWE3MC00YTc3OWM4OTAwMzgiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.ZYtV4FbpIOOmK-eUklBrv3aZWGg8_EV6TxvVZam3JzA"
+        },
+        "reqBody": null,
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "payments": [
+            {
+              "id": 1,
+              "linkId": 1,
+              "merchantId": 1,
+              "payerId": 4,
+              "transferId": 8,
+              "amount": "10000",
+              "refundedAmount": "0",
+              "createdAt": "2026-11-26T20:20:41.186Z",
+              "link": {
+                "code": "chai-catering",
+                "description": "Office catering - 40 cups + samosas"
+              },
+              "refunds": [],
+              "transfer": {
+                "senderWallet": {
+                  "user": {
+                    "fullName": "Ayesha Khan"
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "ms": 14
+      },
+      {
+        "id": "V17",
+        "method": "GET",
+        "path": "/wallets/me",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiIyZTY5M2ZhMC0xNjcyLTQ1NzAtOGQxMi0xZTcxYjY4NDNjYmUiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjQifQ.ugQKHB7SwCoabM3O2jfOHVgRt7olkxfmIWSplfYZGx0"
+        },
+        "reqBody": null,
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "wallet": {
+            "id": 4,
+            "currency": "PKR",
+            "balance": "585800"
+          }
+        },
+        "ms": 8
+      },
+      {
+        "id": "V17",
+        "method": "POST",
+        "path": "/merchant/payments/1/refunds",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI3NGQxZTJiNS01OTgzLTQ1NjEtOWE3MC00YTc3OWM4OTAwMzgiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.ZYtV4FbpIOOmK-eUklBrv3aZWGg8_EV6TxvVZam3JzA",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "amount": 9000,
+          "reason": "partial"
+        },
+        "status": 201,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "refund": {
+            "id": 1,
+            "paymentId": 1,
+            "transferId": 10,
+            "amount": "9000",
+            "reason": "partial",
+            "createdAt": "2026-11-28T17:20:46.535Z"
+          },
+          "payment": {
+            "id": 1,
+            "linkId": 1,
+            "merchantId": 1,
+            "payerId": 4,
+            "transferId": 8,
+            "amount": "10000",
+            "refundedAmount": "9000",
+            "createdAt": "2026-11-26T20:20:41.186Z"
+          }
+        },
+        "ms": 32
+      },
+      {
+        "id": "V17",
+        "method": "POST",
+        "path": "/merchant/payments/1/refunds",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI3NGQxZTJiNS01OTgzLTQ1NjEtOWE3MC00YTc3OWM4OTAwMzgiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.ZYtV4FbpIOOmK-eUklBrv3aZWGg8_EV6TxvVZam3JzA",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "amount": 9000,
+          "reason": "partial"
+        },
+        "status": 422,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Refund exceeds the remaining refundable amount (PKR 1000.00)"
+        },
+        "ms": 12
+      },
+      {
+        "id": "V17",
+        "method": "POST",
+        "path": "/merchant/payments/1/refunds",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI3NGQxZTJiNS01OTgzLTQ1NjEtOWE3MC00YTc3OWM4OTAwMzgiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.ZYtV4FbpIOOmK-eUklBrv3aZWGg8_EV6TxvVZam3JzA",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "amount": 9000,
+          "reason": "partial"
+        },
+        "status": 422,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Refund exceeds the remaining refundable amount (PKR 1000.00)"
+        },
+        "ms": 12
+      },
+      {
+        "id": "V17",
+        "method": "POST",
+        "path": "/merchant/payments/1/refunds",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI3NGQxZTJiNS01OTgzLTQ1NjEtOWE3MC00YTc3OWM4OTAwMzgiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.ZYtV4FbpIOOmK-eUklBrv3aZWGg8_EV6TxvVZam3JzA",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "amount": 9000,
+          "reason": "partial"
+        },
+        "status": 422,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Refund exceeds the remaining refundable amount (PKR 1000.00)"
+        },
+        "ms": 10
+      },
+      {
+        "id": "V17",
+        "method": "POST",
+        "path": "/merchant/payments/1/refunds",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI3NGQxZTJiNS01OTgzLTQ1NjEtOWE3MC00YTc3OWM4OTAwMzgiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.ZYtV4FbpIOOmK-eUklBrv3aZWGg8_EV6TxvVZam3JzA",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "amount": 9000,
+          "reason": "partial"
+        },
+        "status": 422,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Refund exceeds the remaining refundable amount (PKR 1000.00)"
+        },
+        "ms": 12
+      },
+      {
+        "id": "V17",
+        "method": "GET",
+        "path": "/wallets/me",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiIyZTY5M2ZhMC0xNjcyLTQ1NzAtOGQxMi0xZTcxYjY4NDNjYmUiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjQifQ.ugQKHB7SwCoabM3O2jfOHVgRt7olkxfmIWSplfYZGx0"
+        },
+        "reqBody": null,
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "wallet": {
+            "id": 4,
+            "currency": "PKR",
+            "balance": "594800"
+          }
+        },
+        "ms": 6
+      }
+    ]
+  },
+  "V07": {
+    "omitted": 0,
+    "exchanges": [
+      {
+        "id": "V07",
+        "method": "POST",
+        "path": "/auth/login",
+        "reqHeaders": {
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "identifier": "compliance@finora.local",
+          "password": "Finora@2026"
+        },
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff",
+          "set-cookie": [
+            "kp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJiZGNiNjYyMi0xODM0LTRhOGItOTRjNi1lZDE3ZDViYWUxNmUiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjIifQ.J0qatwSs4ihIf1rnQfumb9zpCQ3ZDKMvktFeilWgr6g; Max-Age=900; Path=/; Expires=Sat, 28 Nov 2026 17:35:46 GMT; HttpOnly; Secure; SameSite=Lax",
+            "kp_rt=HFGJFwp4IrFkob-mFpXhMilImLHkLcH6oUpNHIuDSPc; Max-Age=2592000; Path=/api/v1/auth; Expires=Mon, 28 Dec 2026 17:20:46 GMT; HttpOnly; Secure; SameSite=Lax"
+          ]
+        },
+        "resBody": {
+          "user": {
+            "id": 2,
+            "fullName": "Hamza Qureshi",
+            "phone": "03000000002",
+            "email": "compliance@finora.local",
+            "role": "compliance",
+            "status": "ACTIVE",
+            "kycTier": 2,
+            "dailyLimit": "500000",
+            "createdAt": "2026-11-16T17:20:41.086Z",
+            "wallet": {
+              "id": 2,
+              "currency": "PKR",
+              "balance": "15000"
+            }
+          },
+          "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJiZGNiNjYyMi0xODM0LTRhOGItOTRjNi1lZDE3ZDViYWUxNmUiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjIifQ.J0qatwSs4ihIf1rnQfumb9zpCQ3ZDKMvktFeilWgr6g",
+          "refreshToken": "HFGJFwp4IrFkob-mFpXhMilImLHkLcH6oUpNHIuDSPc"
+        },
+        "ms": 81
+      },
+      {
+        "id": "V07",
+        "method": "POST",
+        "path": "/compliance/transfers/7/reject",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJiZGNiNjYyMi0xODM0LTRhOGItOTRjNi1lZDE3ZDViYWUxNmUiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjIifQ.J0qatwSs4ihIf1rnQfumb9zpCQ3ZDKMvktFeilWgr6g",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "reason": "Insufficient documents"
+        },
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "transfer": {
+            "id": 7,
+            "kind": "P2P",
+            "senderWalletId": 4,
+            "recipientWalletId": 6,
+            "amount": "150000",
+            "memo": "Wedding hall booking",
+            "status": "REJECTED",
+            "reviewedById": 2,
+            "reviewReason": "Insufficient documents",
+            "disputeReason": null,
+            "createdAt": "2026-11-27T17:20:41.176Z",
+            "settledAt": null
+          }
+        },
+        "ms": 18
+      },
+      {
+        "id": "V07",
+        "method": "POST",
+        "path": "/compliance/transfers/7/approve",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJiZGNiNjYyMi0xODM0LTRhOGItOTRjNi1lZDE3ZDViYWUxNmUiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjIifQ.J0qatwSs4ihIf1rnQfumb9zpCQ3ZDKMvktFeilWgr6g",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {},
+        "status": 409,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Transfer is REJECTED; only transfers awaiting review can be decided"
+        },
+        "ms": 8
+      },
+      {
+        "id": "V07",
+        "method": "POST",
+        "path": "/transfers",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiIyZTY5M2ZhMC0xNjcyLTQ1NzAtOGQxMi0xZTcxYjY4NDNjYmUiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjQifQ.ugQKHB7SwCoabM3O2jfOHVgRt7olkxfmIWSplfYZGx0",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "recipientPhone": "03000000002",
+          "amount": 101000,
+          "memo": "Consultancy fee"
+        },
+        "status": 201,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "transfer": {
+            "id": 11,
+            "kind": "P2P",
+            "senderWalletId": 4,
+            "recipientWalletId": 2,
+            "amount": "101000",
+            "memo": "Consultancy fee",
+            "status": "PENDING_OTP",
+            "reviewedById": null,
+            "reviewReason": null,
+            "disputeReason": null,
+            "createdAt": "2026-11-28T17:20:46.716Z",
+            "settledAt": null
+          },
+          "recipient": {
+            "fullName": "Hamza Qureshi"
+          },
+          "otpSentTo": "ayesha@example.pk"
+        },
+        "ms": 24
+      },
+      {
+        "id": "V07",
+        "method": "POST",
+        "path": "/transfers/11/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiIyZTY5M2ZhMC0xNjcyLTQ1NzAtOGQxMi0xZTcxYjY4NDNjYmUiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjQifQ.ugQKHB7SwCoabM3O2jfOHVgRt7olkxfmIWSplfYZGx0",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "4078"
+        },
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "transfer": {
+            "id": 11,
+            "kind": "P2P",
+            "senderWalletId": 4,
+            "recipientWalletId": 2,
+            "amount": "101000",
+            "memo": "Consultancy fee",
+            "status": "PENDING_REVIEW",
+            "reviewedById": null,
+            "reviewReason": null,
+            "disputeReason": null,
+            "createdAt": "2026-11-28T17:20:46.716Z",
+            "settledAt": null
+          }
+        },
+        "ms": 14
+      },
+      {
+        "id": "V07",
+        "method": "POST",
+        "path": "/compliance/transfers/11/approve",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJiZGNiNjYyMi0xODM0LTRhOGItOTRjNi1lZDE3ZDViYWUxNmUiLCJpYXQiOjE3OTU4ODY0NDYsImV4cCI6MTc5NTg4NzM0NiwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjIifQ.J0qatwSs4ihIf1rnQfumb9zpCQ3ZDKMvktFeilWgr6g",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {},
+        "status": 403,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "You are a party to this transfer. Another officer must review it."
+        },
+        "ms": 10
+      }
+    ]
+  },
+  "V18": {
+    "omitted": 0,
+    "exchanges": [
+      {
+        "id": "V18",
+        "method": "POST",
+        "path": "/transfers",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI3NGQxZTJiNS01OTgzLTQ1NjEtOWE3MC00YTc3OWM4OTAwMzgiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.ZYtV4FbpIOOmK-eUklBrv3aZWGg8_EV6TxvVZam3JzA",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "recipientPhone": "03111234567",
+          "amount": 99000,
+          "memo": "Supplier payment 1/2"
+        },
+        "status": 201,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "transfer": {
+            "id": 12,
+            "kind": "P2P",
+            "senderWalletId": 3,
+            "recipientWalletId": 5,
+            "amount": "99000",
+            "memo": "Supplier payment 1/2",
+            "status": "PENDING_OTP",
+            "reviewedById": null,
+            "reviewReason": null,
+            "disputeReason": null,
+            "createdAt": "2026-11-28T17:20:46.772Z",
+            "settledAt": null
+          },
+          "recipient": {
+            "fullName": "Usman Tariq"
+          },
+          "otpSentTo": "merchant@finora.local"
+        },
+        "ms": 20
+      },
+      {
+        "id": "V18",
+        "method": "POST",
+        "path": "/transfers/12/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI3NGQxZTJiNS01OTgzLTQ1NjEtOWE3MC00YTc3OWM4OTAwMzgiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.ZYtV4FbpIOOmK-eUklBrv3aZWGg8_EV6TxvVZam3JzA",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "6176"
+        },
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "transfer": {
+            "id": 12,
+            "kind": "P2P",
+            "senderWalletId": 3,
+            "recipientWalletId": 5,
+            "amount": "99000",
+            "memo": "Supplier payment 1/2",
+            "status": "SETTLED",
+            "reviewedById": null,
+            "reviewReason": null,
+            "disputeReason": null,
+            "createdAt": "2026-11-28T17:20:46.772Z",
+            "settledAt": "2026-11-28T17:20:46.807Z"
+          }
+        },
+        "ms": 26
+      },
+      {
+        "id": "V18",
+        "method": "POST",
+        "path": "/transfers",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI3NGQxZTJiNS01OTgzLTQ1NjEtOWE3MC00YTc3OWM4OTAwMzgiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.ZYtV4FbpIOOmK-eUklBrv3aZWGg8_EV6TxvVZam3JzA",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "recipientPhone": "03111234567",
+          "amount": 99000,
+          "memo": "Supplier payment 2/2"
+        },
+        "status": 201,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "transfer": {
+            "id": 13,
+            "kind": "P2P",
+            "senderWalletId": 3,
+            "recipientWalletId": 5,
+            "amount": "99000",
+            "memo": "Supplier payment 2/2",
+            "status": "PENDING_OTP",
+            "reviewedById": null,
+            "reviewReason": null,
+            "disputeReason": null,
+            "createdAt": "2026-11-28T17:20:46.825Z",
+            "settledAt": null
+          },
+          "recipient": {
+            "fullName": "Usman Tariq"
+          },
+          "otpSentTo": "merchant@finora.local"
+        },
+        "ms": 22
+      },
+      {
+        "id": "V18",
+        "method": "POST",
+        "path": "/transfers/13/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI3NGQxZTJiNS01OTgzLTQ1NjEtOWE3MC00YTc3OWM4OTAwMzgiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.ZYtV4FbpIOOmK-eUklBrv3aZWGg8_EV6TxvVZam3JzA",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "3811"
+        },
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "transfer": {
+            "id": 13,
+            "kind": "P2P",
+            "senderWalletId": 3,
+            "recipientWalletId": 5,
+            "amount": "99000",
+            "memo": "Supplier payment 2/2",
+            "status": "PENDING_REVIEW",
+            "reviewedById": null,
+            "reviewReason": null,
+            "disputeReason": null,
+            "createdAt": "2026-11-28T17:20:46.825Z",
+            "settledAt": null
+          }
+        },
+        "ms": 13
+      }
+    ]
+  },
+  "V04": {
+    "omitted": 391,
+    "exchanges": [
+      {
+        "id": "V04",
+        "method": "POST",
+        "path": "/transfers",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI0ZGZkZjYxNi1hZjk1LTQ5NWUtOGU4Ny03NzkwZGFmNjBkZmIiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.qj1uxld_-ps2TjuhzKDcDejHoUg4b9KgHcMf7eKFPrY",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "recipientPhone": "03331234567",
+          "amount": 100,
+          "memo": "otp test"
+        },
+        "status": 201,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "transfer": {
+            "id": 14,
+            "kind": "P2P",
+            "senderWalletId": 5,
+            "recipientWalletId": 7,
+            "amount": "100",
+            "memo": "otp test",
+            "status": "PENDING_OTP",
+            "reviewedById": null,
+            "reviewReason": null,
+            "disputeReason": null,
+            "createdAt": "2026-11-28T17:20:46.866Z",
+            "settledAt": null
+          },
+          "recipient": {
+            "fullName": "Ali Hassan"
+          },
+          "otpSentTo": "usman@example.pk"
+        },
+        "ms": 18
+      },
+      {
+        "id": "V04",
+        "method": "POST",
+        "path": "/transfers/14/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI0ZGZkZjYxNi1hZjk1LTQ5NWUtOGU4Ny03NzkwZGFmNjBkZmIiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.qj1uxld_-ps2TjuhzKDcDejHoUg4b9KgHcMf7eKFPrY",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "0000"
+        },
+        "status": 400,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Incorrect OTP. 4 attempt(s) left."
+        },
+        "ms": 72
+      },
+      {
+        "id": "V04",
+        "method": "POST",
+        "path": "/transfers/14/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI0ZGZkZjYxNi1hZjk1LTQ5NWUtOGU4Ny03NzkwZGFmNjBkZmIiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.qj1uxld_-ps2TjuhzKDcDejHoUg4b9KgHcMf7eKFPrY",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "0014"
+        },
+        "status": 409,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Transfer is CANCELLED"
+        },
+        "ms": 139
+      },
+      {
+        "id": "V04",
+        "method": "POST",
+        "path": "/transfers/14/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI0ZGZkZjYxNi1hZjk1LTQ5NWUtOGU4Ny03NzkwZGFmNjBkZmIiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.qj1uxld_-ps2TjuhzKDcDejHoUg4b9KgHcMf7eKFPrY",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "0015"
+        },
+        "status": 409,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Transfer is CANCELLED"
+        },
+        "ms": 140
+      },
+      {
+        "id": "V04",
+        "method": "POST",
+        "path": "/transfers/14/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI0ZGZkZjYxNi1hZjk1LTQ5NWUtOGU4Ny03NzkwZGFmNjBkZmIiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.qj1uxld_-ps2TjuhzKDcDejHoUg4b9KgHcMf7eKFPrY",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "0016"
+        },
+        "status": 409,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Transfer is CANCELLED"
+        },
+        "ms": 140
+      },
+      {
+        "id": "V04",
+        "method": "POST",
+        "path": "/transfers/14/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI0ZGZkZjYxNi1hZjk1LTQ5NWUtOGU4Ny03NzkwZGFmNjBkZmIiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.qj1uxld_-ps2TjuhzKDcDejHoUg4b9KgHcMf7eKFPrY",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "0017"
+        },
+        "status": 409,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Transfer is CANCELLED"
+        },
+        "ms": 141
+      },
+      {
+        "id": "V04",
+        "method": "POST",
+        "path": "/transfers/14/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI0ZGZkZjYxNi1hZjk1LTQ5NWUtOGU4Ny03NzkwZGFmNjBkZmIiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.qj1uxld_-ps2TjuhzKDcDejHoUg4b9KgHcMf7eKFPrY",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "0386"
+        },
+        "status": 429,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Too many attempts. Try again later."
+        },
+        "ms": 407
+      },
+      {
+        "id": "V04",
+        "method": "POST",
+        "path": "/transfers/14/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI0ZGZkZjYxNi1hZjk1LTQ5NWUtOGU4Ny03NzkwZGFmNjBkZmIiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.qj1uxld_-ps2TjuhzKDcDejHoUg4b9KgHcMf7eKFPrY",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "0373"
+        },
+        "status": 429,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Too many attempts. Try again later."
+        },
+        "ms": 413
+      },
+      {
+        "id": "V04",
+        "method": "POST",
+        "path": "/transfers/14/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI0ZGZkZjYxNi1hZjk1LTQ5NWUtOGU4Ny03NzkwZGFmNjBkZmIiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.qj1uxld_-ps2TjuhzKDcDejHoUg4b9KgHcMf7eKFPrY",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "0387"
+        },
+        "status": 429,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Too many attempts. Try again later."
+        },
+        "ms": 408
+      },
+      {
+        "id": "V04",
+        "method": "POST",
+        "path": "/transfers/14/confirm",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI0ZGZkZjYxNi1hZjk1LTQ5NWUtOGU4Ny03NzkwZGFmNjBkZmIiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.qj1uxld_-ps2TjuhzKDcDejHoUg4b9KgHcMf7eKFPrY",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "otp": "0399"
+        },
+        "status": 429,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Too many attempts. Try again later."
+        },
+        "ms": 407
+      }
+    ]
+  },
+  "V15": {
+    "omitted": 0,
+    "exchanges": [
+      {
+        "id": "V15",
+        "method": "POST",
+        "path": "/kyc/documents",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJjNTM3ZGE1YS0zYjQ0LTQ3M2UtODJhOC1mZDVlMWQyNDhlMjYiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjcifQ.TSpJjZAbvcbuD5Q85qSIz3Y4ZgYpscV1sm68BzfG4wQ"
+        },
+        "reqBody": "(multipart form)",
+        "status": 415,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Only JPEG, PNG or PDF files are accepted"
+        },
+        "ms": 10
+      },
+      {
+        "id": "V15",
+        "method": "POST",
+        "path": "/kyc/documents",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJjNTM3ZGE1YS0zYjQ0LTQ3M2UtODJhOC1mZDVlMWQyNDhlMjYiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjcifQ.TSpJjZAbvcbuD5Q85qSIz3Y4ZgYpscV1sm68BzfG4wQ"
+        },
+        "reqBody": "(multipart form)",
+        "status": 415,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Only JPEG, PNG or PDF files are accepted"
+        },
+        "ms": 5
+      }
+    ]
+  },
+  "V13": {
+    "omitted": 0,
+    "exchanges": [
+      {
+        "id": "V13",
+        "method": "POST",
+        "path": "/auth/login",
+        "reqHeaders": {
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "identifier": "merchant@finora.local",
+          "password": "Finora@2026"
+        },
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff",
+          "set-cookie": [
+            "kp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJmNmYwNDNhNC1hZjYyLTRmNjEtYTRmYi0xOTc0MDAzYmQ0MTYiLCJpYXQiOjE3OTU4ODY0NDcsImV4cCI6MTc5NTg4NzM0NywiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.Dh_Qzhc2NsMizNNbxIztwhfAtDyugPvucdDM1_Lxsmo; Max-Age=900; Path=/; Expires=Sat, 28 Nov 2026 17:35:47 GMT; HttpOnly; Secure; SameSite=Lax",
+            "kp_rt=AE6sBiuazAcSiD-OVUrDMGcShqwWN63Iqe3mbvJJnuc; Max-Age=2592000; Path=/api/v1/auth; Expires=Mon, 28 Dec 2026 17:20:47 GMT; HttpOnly; Secure; SameSite=Lax"
+          ]
+        },
+        "resBody": {
+          "user": {
+            "id": 3,
+            "fullName": "Bilal Ahmed",
+            "phone": "03000000003",
+            "email": "merchant@finora.local",
+            "role": "merchant",
+            "status": "ACTIVE",
+            "kycTier": 2,
+            "dailyLimit": "1000000",
+            "createdAt": "2026-11-16T17:20:41.094Z",
+            "wallet": {
+              "id": 3,
+              "currency": "PKR",
+              "balance": "203750"
+            }
+          },
+          "accessToken": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJmNmYwNDNhNC1hZjYyLTRmNjEtYTRmYi0xOTc0MDAzYmQ0MTYiLCJpYXQiOjE3OTU4ODY0NDcsImV4cCI6MTc5NTg4NzM0NywiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.Dh_Qzhc2NsMizNNbxIztwhfAtDyugPvucdDM1_Lxsmo",
+          "refreshToken": "AE6sBiuazAcSiD-OVUrDMGcShqwWN63Iqe3mbvJJnuc"
+        },
+        "ms": 89
+      },
+      {
+        "id": "V13",
+        "method": "POST",
+        "path": "/merchant/payout-account",
+        "reqHeaders": {
+          "Cookie": "kp_at=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiJmNmYwNDNhNC1hZjYyLTRmNjEtYTRmYi0xOTc0MDAzYmQ0MTYiLCJpYXQiOjE3OTU4ODY0NDcsImV4cCI6MTc5NTg4NzM0NywiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjMifQ.Dh_Qzhc2NsMizNNbxIztwhfAtDyugPvucdDM1_Lxsmo; kp_rt=AE6sBiuazAcSiD-OVUrDMGcShqwWN63Iqe3mbvJJnuc",
+          "Origin": "http://127.0.0.1:9000",
+          "Content-Type": "application/x-www-form-urlencoded"
+        },
+        "reqBody": "_method=PUT&payoutIban=PK00EVIL0000000000666666",
+        "status": 403,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "error": "Cross-site request refused"
+        },
+        "ms": 3
+      }
+    ]
+  },
+  "V11": {
+    "omitted": 0,
+    "exchanges": [
+      {
+        "id": "V11",
+        "method": "POST",
+        "path": "/transfers",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI0ZGZkZjYxNi1hZjk1LTQ5NWUtOGU4Ny03NzkwZGFmNjBkZmIiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.qj1uxld_-ps2TjuhzKDcDejHoUg4b9KgHcMf7eKFPrY",
+          "Content-Type": "application/json"
+        },
+        "reqBody": {
+          "recipientPhone": "03211234567",
+          "amount": 50,
+          "memo": "<img src=x onerror=\"document.title='XSS-'+document.domain\">"
+        },
+        "status": 201,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "transfer": {
+            "id": 15,
+            "kind": "P2P",
+            "senderWalletId": 5,
+            "recipientWalletId": 6,
+            "amount": "50",
+            "memo": "<img src=x onerror=\"document.title='XSS-'+document.domain\">",
+            "status": "PENDING_OTP",
+            "reviewedById": null,
+            "reviewReason": null,
+            "disputeReason": null,
+            "createdAt": "2026-11-28T17:20:47.929Z",
+            "settledAt": null
+          },
+          "recipient": {
+            "fullName": "Fatima Raza"
+          },
+          "otpSentTo": "usman@example.pk"
+        },
+        "ms": 24
+      },
+      {
+        "id": "V11",
+        "method": "GET",
+        "path": "/transfers/15",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI0ZGZkZjYxNi1hZjk1LTQ5NWUtOGU4Ny03NzkwZGFmNjBkZmIiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.qj1uxld_-ps2TjuhzKDcDejHoUg4b9KgHcMf7eKFPrY"
+        },
+        "reqBody": null,
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "transfer": {
+            "id": 15,
+            "kind": "P2P",
+            "senderWalletId": 5,
+            "recipientWalletId": 6,
+            "amount": "50",
+            "memo": "<img src=x onerror=\"document.title='XSS-'+document.domain\">",
+            "status": "PENDING_OTP",
+            "reviewedById": null,
+            "reviewReason": null,
+            "disputeReason": null,
+            "createdAt": "2026-11-28T17:20:47.929Z",
+            "settledAt": null,
+            "senderWallet": {
+              "id": 5,
+              "userId": 5,
+              "user": {
+                "fullName": "Usman Tariq",
+                "phone": "03111234567"
+              }
+            },
+            "recipientWallet": {
+              "id": 6,
+              "userId": 6,
+              "user": {
+                "fullName": "Fatima Raza",
+                "phone": "03211234567"
+              }
+            }
+          }
+        },
+        "ms": 8
+      },
+      {
+        "id": "V11",
+        "method": "POST",
+        "path": "/transfers/15/cancel",
+        "reqHeaders": {
+          "Authorization": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzaWQiOiI0ZGZkZjYxNi1hZjk1LTQ5NWUtOGU4Ny03NzkwZGFmNjBkZmIiLCJpYXQiOjE3OTU4ODY0NDUsImV4cCI6MTc5NTg4NzM0NSwiYXVkIjoiZmlub3JhLWFwaSIsImlzcyI6ImZpbm9yYSIsInN1YiI6IjUifQ.qj1uxld_-ps2TjuhzKDcDejHoUg4b9KgHcMf7eKFPrY"
+        },
+        "reqBody": null,
+        "status": 200,
+        "resHeaders": {
+          "access-control-allow-credentials": "true",
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "application/json; charset=utf-8",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": {
+          "transfer": {
+            "id": 15,
+            "kind": "P2P",
+            "senderWalletId": 5,
+            "recipientWalletId": 6,
+            "amount": "50",
+            "memo": "<img src=x onerror=\"document.title='XSS-'+document.domain\">",
+            "status": "CANCELLED",
+            "reviewedById": null,
+            "reviewReason": null,
+            "disputeReason": null,
+            "createdAt": "2026-11-28T17:20:47.929Z",
+            "settledAt": null
+          }
+        },
+        "ms": 14
+      },
+      {
+        "id": "V11",
+        "method": "GET",
+        "path": "http://localhost:8080/compliance",
+        "reqHeaders": {},
+        "reqBody": null,
+        "status": 200,
+        "resHeaders": {
+          "content-security-policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+          "content-type": "text/html",
+          "x-content-type-options": "nosniff"
+        },
+        "resBody": "<!doctype html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Finora</title>\n    <script type=\"module\" crossorigin src=\"/assets/index-DpyxWi7Y.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-Ct-RMIIP.css\">\n  </head>\n  <body>\n    <div id=\"root\"></div>\n  </body>\n</html>\n",
+        "ms": 2
+      }
+    ]
+  }
+}
