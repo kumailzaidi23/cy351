@@ -7,6 +7,8 @@ import { HttpError, badRequest } from '../../lib/http';
 import { publicUser } from '../../lib/serialize';
 import { REFRESH_COOKIE, verifyAccess } from '../../middleware/auth';
 import { clearSessionCookies, createSession, endSession, rotateRefresh, setSessionCookies, sidForRefresh } from './session';
+import { clear, hit } from '../../lib/ratelimit';
+import { redis } from '../../redis';
 
 export const authRouter = Router();
 
@@ -61,18 +63,27 @@ const loginSchema = z.object({
   password: z.string().min(1),
 });
 
-// VULN: V04 — no per-account or per-IP attempt limit, lockout or delay on login.
+// Login throttling (fix for V04): 10 failures per account per 15 minutes, and 50 attempts per IP
+// per 15 minutes. The per-IP limit is generous because mobile carriers put many customers
+// behind one CGNAT address; the per-account limit is what stops password guessing.
 authRouter.post('/login', async (req, res) => {
   const { identifier, password } = loginSchema.parse(req.body);
+  const account = identifier.toLowerCase();
+  await hit(`login:ip:${req.ip}`, 50, 900);
+  if (Number(await redis.get(`rl:login:acct:${account}`)) >= 10) {
+    throw new HttpError(429, 'Too many failed sign-ins for this account. Try again in 15 minutes or reset your password.');
+  }
   const user = await prisma.user.findFirst({
-    where: { OR: [{ phone: identifier }, { email: identifier.toLowerCase() }] },
+    where: { OR: [{ phone: identifier }, { email: account }] },
     include: { wallet: true },
   });
   const ok = user ? await bcrypt.compare(password, user.passwordHash) : false;
   if (!user || !ok) {
+    await hit(`login:acct:${account}`, Number.MAX_SAFE_INTEGER, 900);
     await audit(req, 'LOGIN_FAILED', { actorId: user?.id ?? null, metadata: { identifier } });
     throw new HttpError(401, 'Invalid credentials');
   }
+  await clear(`login:acct:${account}`);
   if (user.status === 'FROZEN') {
     await audit(req, 'LOGIN_BLOCKED_FROZEN', { actorId: user.id });
     throw new HttpError(403, 'Account is frozen. Contact support.');

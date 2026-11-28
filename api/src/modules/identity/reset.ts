@@ -9,6 +9,7 @@ import { sendMail } from '../../mailer';
 import { audit } from '../../lib/audit';
 import { HttpError } from '../../lib/http';
 import { endAllSessions } from './session';
+import { hit } from '../../lib/ratelimit';
 
 export const resetRouter = Router();
 
@@ -25,6 +26,9 @@ const GENERIC = { message: 'If an account uses this e-mail, a reset link has bee
 
 resetRouter.post('/forgot-password', async (req, res) => {
   const { email } = forgotSchema.parse(req.body);
+  // Stops mail-bombing a victim and bulk probing (3 per e-mail, 20 per IP, per hour).
+  await hit(`forgot:ip:${req.ip}`, 20, 3600);
+  await hit(`forgot:email:${email}`, 3, 3600);
   const user = await prisma.user.findUnique({ where: { email } });
   if (user) {
     const token = randomBytes(32).toString('base64url');

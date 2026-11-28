@@ -10,6 +10,7 @@ import { audit } from '../../lib/audit';
 import { HttpError, badRequest, forbidden, idParam, notFound } from '../../lib/http';
 import { settleTransfer } from './settle.service';
 import { needsReview } from './limits';
+import { hit } from '../../lib/ratelimit';
 
 export const transfersRouter = Router();
 
@@ -96,19 +97,30 @@ async function ownSentTransfer(id: number, userId: number) {
 
 const confirmSchema = z.object({ otp: z.string().regex(/^\d{4}$/, 'OTP is 4 digits') });
 
-// VULN: V04 — 4-digit OTP (10 000 values) with a 5-minute TTL and no attempt counter, lockout or
-// rate limit; the whole space can be enumerated within the TTL.
+// OTP guessing (fix for V04): five wrong codes cancel the transfer and burn the OTP, so at most
+// 5 of the 10,000 codes can ever be tried; a per-user limit also slows scripted confirmation.
+const MAX_OTP_FAILURES = 5;
+
 transfersRouter.post('/transfers/:id/confirm', async (req, res) => {
   const id = idParam(req);
   const { otp } = confirmSchema.parse(req.body);
+  await hit(`otp:user:${req.user!.id}`, 30, 300);
   const t = await ownSentTransfer(id, req.user!.id);
   if (t.status !== 'PENDING_OTP') throw new HttpError(409, `Transfer is ${t.status}`);
 
   const expected = await redis.get(otpKey(id));
   if (!expected) throw new HttpError(410, 'OTP expired. Start a new transfer.');
   if (otp !== expected) {
-    await audit(req, 'TRANSFER_OTP_FAILED', { targetType: 'transfer', targetId: id });
-    throw badRequest('Incorrect OTP');
+    const failures = await redis.incr(`otpfail:${id}`);
+    await redis.expire(`otpfail:${id}`, config.otpTtlSeconds);
+    await audit(req, 'TRANSFER_OTP_FAILED', { targetType: 'transfer', targetId: id, metadata: { failures } });
+    if (failures >= MAX_OTP_FAILURES) {
+      await redis.del(otpKey(id));
+      await prisma.transfer.updateMany({ where: { id, status: 'PENDING_OTP' }, data: { status: 'CANCELLED' } });
+      await audit(req, 'TRANSFER_CANCELLED_OTP_LOCKOUT', { targetType: 'transfer', targetId: id });
+      throw new HttpError(423, 'Too many incorrect codes. This transfer was cancelled; start a new one.');
+    }
+    throw badRequest(`Incorrect OTP. ${MAX_OTP_FAILURES - failures} attempt(s) left.`);
   }
 
   if (needsReview(t.amount)) {
