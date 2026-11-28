@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { EVIL_ORIGIN, PEOPLE, PHONES, hs256, http, jwtParts, login, mail, token } from './lib.mjs';
+import { EVIL_ORIGIN, PEOPLE, PHONES, forget, hs256, http, jwtParts, login, mail, token } from './lib.mjs';
 
 const WORDLIST = ['password', '123456', 'finora', 'changeme', 'secret', 'secret1', 'secret12', 'secret123', 'admin123', 'letmein'];
 
@@ -60,6 +60,7 @@ export const findingsA = [
       const s = await login('fatima');
       await http('POST', '/auth/logout', { token: s.accessToken, headers: { Cookie: `kp_rt=${s.refreshToken}` } });
       const r = await http('POST', '/auth/refresh', { json: { refreshToken: s.refreshToken } });
+      forget('fatima'); // this session was deliberately ended
       return { exploited: r.status === 200, evidence: { refreshAfterLogoutStatus: r.status, newAccessToken: typeof r.body.accessToken === 'string' } };
     },
   },

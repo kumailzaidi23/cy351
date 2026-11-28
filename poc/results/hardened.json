@@ -1,0 +1,263 @@
+{
+  "label": "hardened",
+  "base": "http://localhost:8080/api/v1",
+  "ranAt": "2026-11-28T16:20:54.734Z",
+  "results": [
+    {
+      "id": "V09",
+      "title": "Recipient lookup returns the whole user row",
+      "result": "BLOCKED",
+      "seconds": 0.187,
+      "evidence": {
+        "status": 200,
+        "fields": [
+          "fullName"
+        ]
+      }
+    },
+    {
+      "id": "V01",
+      "title": "Weak JWT secret cracked; forged admin token accepted",
+      "result": "BLOCKED",
+      "seconds": 0.086,
+      "evidence": {
+        "header": {
+          "alg": "HS256",
+          "typ": "JWT"
+        },
+        "cracked": false,
+        "triedWords": 10
+      }
+    },
+    {
+      "id": "V06",
+      "title": "Merchant reaches admin API and raises own limit",
+      "result": "BLOCKED",
+      "seconds": 0.103,
+      "evidence": {
+        "listStatus": 403,
+        "patchStatus": 403
+      }
+    },
+    {
+      "id": "V08",
+      "title": "Mass assignment on PATCH /me skips KYC",
+      "result": "BLOCKED",
+      "seconds": 0.097,
+      "evidence": {
+        "patchStatus": 400,
+        "after": {
+          "kycTier": 0,
+          "status": "PENDING_KYC",
+          "dailyLimit": "25000"
+        }
+      }
+    },
+    {
+      "id": "V05",
+      "title": "BOLA on receipts and KYC files",
+      "result": "BLOCKED",
+      "seconds": 0.102,
+      "evidence": {
+        "receiptStatus": 404,
+        "receiptParties": null,
+        "kycFileStatus": 404,
+        "kycFileType": "application/json; charset=utf-8"
+      }
+    },
+    {
+      "id": "V02",
+      "title": "Refresh token still works after logout",
+      "result": "BLOCKED",
+      "seconds": 0.093,
+      "evidence": {
+        "refreshAfterLogoutStatus": 401,
+        "newAccessToken": false
+      }
+    },
+    {
+      "id": "V14",
+      "title": "CORS reflects any origin with credentials",
+      "result": "BLOCKED",
+      "seconds": 0.007,
+      "evidence": {
+        "requestOrigin": "http://127.0.0.1:9000",
+        "acao": null,
+        "acac": "true"
+      }
+    },
+    {
+      "id": "C2",
+      "title": "Phone number to account takeover (V09 -> V05 -> V03 -> V02)",
+      "result": "BLOCKED",
+      "seconds": 0.008,
+      "evidence": {
+        "step": "V09 lookup",
+        "status": 200,
+        "fields": [
+          "fullName"
+        ]
+      }
+    },
+    {
+      "id": "V03",
+      "title": "Predictable, reusable password-reset token",
+      "result": "BLOCKED",
+      "seconds": 0.047,
+      "evidence": {
+        "forgotStatus": 200,
+        "unknownEmailStatus": 200,
+        "unknownEmailBody": {
+          "message": "If an account uses this e-mail, a reset link has been sent"
+        },
+        "mailedToken": "d3o0sQZ-NMBCy4PSxcDsRvYyQtx9IM6ZdWaWyWt4vQg",
+        "decodedToken": "wz4�\u0006~4�B˃����F�2B�} Ιuf��kx�\b"
+      }
+    },
+    {
+      "id": "V16",
+      "title": "Race: parallel confirms overdraw the wallet",
+      "result": "BLOCKED",
+      "seconds": 0.227,
+      "evidence": {
+        "startBalance": 10500,
+        "amount": 9000,
+        "confirmStatuses": [
+          409,
+          409,
+          409,
+          200,
+          409,
+          409,
+          409,
+          409,
+          409,
+          409,
+          409,
+          409,
+          409,
+          409,
+          409
+        ],
+        "endBalance": 1500,
+        "creditEntriesForOneTransfer": 1
+      }
+    },
+    {
+      "id": "V10",
+      "title": "Blind SQL injection through the statement sort parameter",
+      "result": "BLOCKED",
+      "seconds": 0.026,
+      "evidence": {
+        "sleepStatus": 200,
+        "sleepMs": 11,
+        "trueFirstRow": 16,
+        "falseFirstRow": 16
+      }
+    },
+    {
+      "id": "V17",
+      "title": "Repeated partial refunds exceed the payment",
+      "result": "BLOCKED",
+      "seconds": 0.109,
+      "evidence": {
+        "paymentAmount": "10000",
+        "refundStatuses": [
+          201,
+          422,
+          422,
+          422,
+          422
+        ],
+        "customerGained": 9000
+      }
+    },
+    {
+      "id": "V07",
+      "title": "Compliance approves a rejected transfer and one they receive",
+      "result": "BLOCKED",
+      "seconds": 0.16,
+      "evidence": {
+        "rejectStatus": 200,
+        "approveAfterReject": {
+          "status": 409,
+          "transfer": "Transfer is REJECTED; only transfers awaiting review can be decided"
+        },
+        "heldForOfficer": "PENDING_REVIEW",
+        "officerApprovesOwn": {
+          "status": 403,
+          "transfer": "You are a party to this transfer. Another officer must review it."
+        }
+      }
+    },
+    {
+      "id": "V18",
+      "title": "Structuring: two PKR 99,000 transfers avoid review",
+      "result": "BLOCKED",
+      "seconds": 0.099,
+      "evidence": {
+        "totalMoved": 198000,
+        "threshold": 100000,
+        "statuses": [
+          "SETTLED",
+          "PENDING_REVIEW"
+        ]
+      }
+    },
+    {
+      "id": "V04",
+      "title": "Transfer OTP brute force (no attempt limit)",
+      "result": "BLOCKED",
+      "seconds": 0.939,
+      "evidence": {
+        "transferId": 14,
+        "statusCounts": {
+          "400": 4,
+          "409": 19,
+          "410": 2,
+          "423": 5,
+          "429": 370
+        },
+        "seconds": 0.915
+      }
+    },
+    {
+      "id": "V15",
+      "title": "KYC upload: HTML served from the app origin, path traversal",
+      "result": "BLOCKED",
+      "seconds": 0.018,
+      "evidence": {
+        "htmlUpload": 415,
+        "servedAt": null,
+        "servedContentType": null,
+        "traversalUpload": 415,
+        "storedName": "Only JPEG, PNG or PDF files are accepted"
+      }
+    },
+    {
+      "id": "V13",
+      "title": "CSRF: cross-site form changes payout IBAN",
+      "result": "BLOCKED",
+      "seconds": 0.089,
+      "evidence": {
+        "cookieSameSite": [
+          "Lax",
+          "Lax"
+        ],
+        "formPostStatus": 403,
+        "ibanAfterCsrf": "Cross-site request refused"
+      }
+    },
+    {
+      "id": "V11",
+      "title": "Stored XSS: memo markup reaches the compliance page unescaped",
+      "result": "BLOCKED",
+      "seconds": 0.049,
+      "evidence": {
+        "storedMemo": "<img src=x onerror=\"document.title='XSS-'+document.domain\">",
+        "pageCsp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'",
+        "note": "Browser proof: chain C1."
+      }
+    }
+  ]
+}
