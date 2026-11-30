@@ -89,8 +89,10 @@ Every finding has an automated proof of concept. Requires Node.js 20+ on the hos
 
 ```powershell
 docker compose down -v; docker compose up -d --build   # fresh seed: several PoCs move money
-node poc/run-pocs.mjs vulnerable                       # writes poc/results/vulnerable.json
+node poc/run-pocs.mjs vulnerable                       # 17 findings + chain C2 -> poc/results/vulnerable.json
 node poc/run-pocs.mjs vulnerable V10,V16               # selected findings only
+node poc/smoke.mjs                                     # 17 legitimate business flows
+node poc/routes.mjs vulnerable                         # all 51 routes: role, expected vs actual status -> poc/results/routes-vulnerable.json
 node poc/c1-setup.mjs                                  # C1: plant the memo payload, then open the review queue as compliance
 ```
 
@@ -119,7 +121,7 @@ The SPA uses httpOnly cookies. External clients may send the returned access tok
 
 ## Intentional weaknesses (vulnerable branch)
 
-Every planted flaw has a `VULN: Vxx` marker at its code location. All 18 are exploited by `poc/run-pocs.mjs`.
+Every planted flaw has a `VULN: Vxx` marker at its code location. `poc/run-pocs.mjs` exploits 17 of them (all except V12) plus chain C2 by script; V12, C1 and C3 are demonstrated in the browser.
 
 | ID | Category | Weakness |
 |---|---|---|

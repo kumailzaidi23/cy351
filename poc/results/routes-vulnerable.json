@@ -1,0 +1,483 @@
+{
+  "label": "vulnerable",
+  "base": "http://localhost:8080/api/v1",
+  "ranAt": "2026-11-30T18:08:25.406Z",
+  "routes": 51,
+  "passed": 51,
+  "rows": [
+    {
+      "method": "GET",
+      "path": "/health",
+      "role": "public",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/auth/register",
+      "role": "public",
+      "expected": 201,
+      "actual": 201,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/auth/login",
+      "role": "public",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/auth/refresh",
+      "role": "public",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/auth/logout",
+      "role": "public",
+      "expected": 204,
+      "actual": 204,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/auth/forgot-password",
+      "role": "public",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "method": "POST",
+      "path": "/auth/reset-password",
+      "role": "public",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/checkout/:code",
+      "role": "public",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/me",
+      "role": "ayesha",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "PATCH",
+      "path": "/me",
+      "role": "usman",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "GET",
+      "path": "/me/activity",
+      "role": "ayesha",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "GET",
+      "path": "/users/lookup",
+      "role": "usman",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "GET",
+      "path": "/wallets/me",
+      "role": "ayesha",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "GET",
+      "path": "/transactions",
+      "role": "ayesha",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "GET",
+      "path": "/transactions/export.csv",
+      "role": "ayesha",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "GET",
+      "path": "/transactions/:id",
+      "role": "ayesha",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "POST",
+      "path": "/transfers",
+      "role": "usman",
+      "expected": 201,
+      "actual": 201,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "POST",
+      "path": "/transfers/:id/confirm",
+      "role": "usman",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "GET",
+      "path": "/transfers",
+      "role": "usman",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "GET",
+      "path": "/transfers/:id",
+      "role": "usman",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "POST",
+      "path": "/transfers/:id/cancel",
+      "role": "usman",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "POST",
+      "path": "/transfers/:id/dispute",
+      "role": "usman",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "POST",
+      "path": "/kyc/documents",
+      "role": "ali",
+      "expected": 201,
+      "actual": 201,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "GET",
+      "path": "/kyc/documents",
+      "role": "ali",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "GET",
+      "path": "/kyc/documents/:id/file",
+      "role": "ali",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "GET",
+      "path": "/uploads/:file",
+      "role": "public",
+      "expected": 200,
+      "actual": 200,
+      "ok": true
+    },
+    {
+      "method": "GET",
+      "path": "/compliance/queue",
+      "role": "compliance",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "POST",
+      "path": "/compliance/transfers/:id/approve",
+      "role": "compliance",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "POST",
+      "path": "/compliance/transfers/:id/reject",
+      "role": "compliance",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "GET",
+      "path": "/compliance/disputes",
+      "role": "compliance",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "POST",
+      "path": "/compliance/transfers/:id/reverse",
+      "role": "compliance",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "GET",
+      "path": "/compliance/kyc",
+      "role": "compliance",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "POST",
+      "path": "/compliance/kyc/:id/decision",
+      "role": "compliance",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "GET",
+      "path": "/compliance/users",
+      "role": "compliance",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "POST",
+      "path": "/compliance/users/:id/freeze",
+      "role": "compliance",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "GET",
+      "path": "/compliance/audit-logs",
+      "role": "compliance",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "GET",
+      "path": "/merchant/profile",
+      "role": "merchant",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "POST",
+      "path": "/merchant/payment-links",
+      "role": "merchant",
+      "expected": 201,
+      "actual": 201,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "GET",
+      "path": "/merchant/payment-links",
+      "role": "merchant",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "POST",
+      "path": "/checkout/:code/pay",
+      "role": "usman",
+      "expected": 201,
+      "actual": 201,
+      "ok": true,
+      "noToken": 401
+    },
+    {
+      "method": "GET",
+      "path": "/merchant/payments",
+      "role": "merchant",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "POST",
+      "path": "/merchant/payments/:id/refunds",
+      "role": "merchant",
+      "expected": 201,
+      "actual": 201,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "PUT",
+      "path": "/merchant/payout-account",
+      "role": "merchant",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "GET",
+      "path": "/merchant/settlements",
+      "role": "merchant",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/users",
+      "role": "admin",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/users/:id",
+      "role": "admin",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/audit-logs",
+      "role": "admin",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "GET",
+      "path": "/admin/vouchers",
+      "role": "admin",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/vouchers",
+      "role": "admin",
+      "expected": 201,
+      "actual": 201,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "PATCH",
+      "path": "/admin/vouchers/:id",
+      "role": "admin",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    },
+    {
+      "method": "POST",
+      "path": "/admin/settlements/run",
+      "role": "admin",
+      "expected": 200,
+      "actual": 200,
+      "ok": true,
+      "noToken": 401,
+      "asCustomer": 403
+    }
+  ]
+}
