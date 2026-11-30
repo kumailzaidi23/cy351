@@ -1,0 +1,5 @@
+# Containers run these files on Linux: keep LF even when cloned on Windows (core.autocrlf=true).
+* text=auto eol=lf
+*.png binary
+*.jpg binary
+*.pdf binary
