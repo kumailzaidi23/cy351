@@ -92,14 +92,15 @@ Seed extras: payment link `chai-catering` (PKR 10,000) already paid once by Ayes
 Every finding has an automated proof of concept. Requires Node.js 20+ on the host; nothing to install.
 
 ```powershell
-docker compose down -v; docker compose up -d --build   # fresh seed
+docker compose down -v; docker compose up -d --build   # fresh seed (needs JWT_SECRET in .env, see .env.example)
 node poc/run-pocs.mjs hardened                         # same attacks; writes poc/results/hardened.json (0/18 exploited)
 node poc/smoke.mjs                                     # 17 normal business flows; must all pass on both branches
+node poc/routes.mjs hardened                           # all 51 routes: role, expected vs actual status (51/51)
 node poc/c1-setup.mjs                                  # C1: plant the memo payload, open the review queue as compliance,
 node poc/c1-check.mjs <transferId>                     #     then confirm the transfer is still PENDING_REVIEW
 ```
 
-Browser proofs (C1, C3, V12, V14, V15) use the pages under `poc/attacker/` and `poc/payloads/`. Screenshots: `poc/evidence/*.png` (vulnerable) and `poc/evidence/hardened-*.png`.
+Browser proofs (C1, C3, V12, V14, V15) use the pages under `poc/attacker/` and `poc/payloads/`. Screenshots: `poc/evidence/*.png` (vulnerable) and `poc/evidence/hardened-*.png`, including `hardened-ui-*.png` of the fixes as a normal user sees them.
 
 ## API surface
 
@@ -108,7 +109,7 @@ Browser proofs (C1, C3, V12, V14, V15) use the pages under `poc/attacker/` and `
 | Public | `POST /api/v1/auth/register`, `/login`, `/refresh`, `/logout` | Account and session lifecycle |
 | Public | `POST /api/v1/auth/forgot-password`, `/reset-password` | Password reset by e-mailed link |
 | Public | `GET /api/v1/checkout/:code` | Payment-link details for the checkout page |
-| Public | `GET /api/v1/uploads/:file` | Uploaded KYC files (V15) |
+| Removed | `GET /api/v1/uploads/:file` | Was public on the vulnerable branch (V15); now behind auth, so anonymous calls get 401. Files are served only by `/kyc/documents/:id/file`. |
 | Any role | `GET`/`PATCH /api/v1/me`, `GET /api/v1/me/activity` | Profile and own activity |
 | Any role | `GET /api/v1/users/lookup?phone=` | Resolve transfer recipient |
 | Any role | `GET /api/v1/wallets/me` | Wallet balance |
@@ -118,7 +119,7 @@ Browser proofs (C1, C3, V12, V14, V15) use the pages under `poc/attacker/` and `
 | Customer | `POST /api/v1/checkout/:code/pay` | Pay a link from the wallet, optional voucher |
 | Merchant | `GET /merchant/profile`, `GET`/`POST /merchant/payment-links`, `GET /merchant/payments`, `POST /merchant/payments/:id/refunds`, `PUT /merchant/payout-account`, `GET /merchant/settlements` | Merchant console |
 | Compliance | `GET /compliance/queue`, `POST /compliance/transfers/:id/approve` and `/reject`, `GET /compliance/disputes`, `POST /compliance/transfers/:id/reverse`, `GET /compliance/kyc`, `POST /compliance/kyc/:id/decision`, `GET /compliance/users`, `POST /compliance/users/:id/freeze`, `GET /compliance/audit-logs` | Review and AML work |
-| Staff guard | `GET /admin/users`, `PATCH /admin/users/:id`, `GET /admin/audit-logs`, `GET`/`POST`/`PATCH /admin/vouchers`, `POST /admin/settlements/run` | Administration |
+| Admin | `GET /admin/users`, `PATCH /admin/users/:id`, `GET /admin/audit-logs`, `GET`/`POST`/`PATCH /admin/vouchers`, `POST /admin/settlements/run` | Administration (admin role only, fix for V06) |
 
 The SPA uses httpOnly cookies. External clients may send the returned access token as `Authorization: Bearer <token>`.
 
