@@ -53,6 +53,7 @@ export function DashboardPage() {
 
   return (
     <section>
+      <h1>Wallet</h1>
       <div className="balance-card">
         <div>
           <div className="muted">Available balance</div>
@@ -65,14 +66,14 @@ export function DashboardPage() {
         </div>
       </div>
 
-      <h2>Statement <a className="muted" href="/api/v1/transactions/export.csv">Download CSV (90 days)</a></h2>
+      <h2 className="statement-title">Statement <a className="muted" href="/api/v1/transactions/export.csv">Download CSV (90 days)</a></h2>
       <form className="toolbar" onSubmit={search}>
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, memo or description" />
-        <select value={sort} onChange={(e) => setSort(e.target.value)}>
+        <input aria-label="Search statement" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search name, memo or description" />
+        <select aria-label="Sort by" value={sort} onChange={(e) => setSort(e.target.value)}>
           <option value="le.created_at">Date</option>
           <option value="le.amount">Amount</option>
         </select>
-        <select value={dir} onChange={(e) => setDir(e.target.value)}>
+        <select aria-label="Sort order" value={dir} onChange={(e) => setDir(e.target.value)}>
           <option value="DESC">Newest / largest first</option>
           <option value="ASC">Oldest / smallest first</option>
         </select>
@@ -80,7 +81,7 @@ export function DashboardPage() {
       </form>
       {error && <p className="error">{error}</p>}
 
-      <table>
+      <div className="table-scroll"><table>
         <thead>
           <tr><th>Date</th><th>Description</th><th>Memo</th><th className="num">Amount</th><th className="num">Balance</th><th /></tr>
         </thead>
@@ -99,7 +100,7 @@ export function DashboardPage() {
           ))}
           {rows.length === 0 && <tr><td colSpan={6} className="muted">No transactions.</td></tr>}
         </tbody>
-      </table>
+      </table></div>
       <div className="pager">
         <button disabled={page <= 1} onClick={() => void load(page - 1)}>Previous</button>
         <span>Page {page}</span>

@@ -48,7 +48,7 @@ export function CompliancePage() {
 
       <h2>Transfers awaiting review</h2>
       <p className="muted">Transfers above PKR 100,000 are held here after OTP confirmation.</p>
-      <table>
+      <div className="table-scroll"><table>
         <thead>{HEAD}</thead>
         <tbody>
           {queue.map((item) => (
@@ -59,10 +59,10 @@ export function CompliancePage() {
           ))}
           {queue.length === 0 && <tr><td colSpan={7} className="muted">Queue is empty.</td></tr>}
         </tbody>
-      </table>
+      </table></div>
 
       <h2>Disputed transfers</h2>
-      <table>
+      <div className="table-scroll"><table>
         <thead>{HEAD}</thead>
         <tbody>
           {disputes.map((item) => (
@@ -70,10 +70,10 @@ export function CompliancePage() {
           ))}
           {disputes.length === 0 && <tr><td colSpan={7} className="muted">No open disputes.</td></tr>}
         </tbody>
-      </table>
+      </table></div>
 
       <h2>KYC documents</h2>
-      <table>
+      <div className="table-scroll"><table>
         <thead><tr><th>Customer</th><th>Document</th><th>CNIC on form</th><th>File</th><th /></tr></thead>
         <tbody>
           {kyc.map((d) => (
@@ -92,10 +92,10 @@ export function CompliancePage() {
           ))}
           {kyc.length === 0 && <tr><td colSpan={5} className="muted">Nothing to review.</td></tr>}
         </tbody>
-      </table>
+      </table></div>
 
       <h2>Accounts</h2>
-      <table>
+      <div className="table-scroll"><table>
         <thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Status</th><th /></tr></thead>
         <tbody>
           {users.map((u) => (
@@ -109,7 +109,7 @@ export function CompliancePage() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </section>
   );
 }

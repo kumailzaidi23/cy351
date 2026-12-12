@@ -59,7 +59,7 @@ export function KycPage() {
       {msg && <p className="ok">{msg}</p>}
       {error && <p className="error">{error}</p>}
       <h2>My documents</h2>
-      <table>
+      <div className="table-scroll"><table>
         <thead><tr><th>Type</th><th>File</th><th>Status</th><th>Uploaded</th></tr></thead>
         <tbody>
           {docs.map((d) => (
@@ -72,7 +72,7 @@ export function KycPage() {
           ))}
           {docs.length === 0 && <tr><td colSpan={4} className="muted">No documents yet.</td></tr>}
         </tbody>
-      </table>
+      </table></div>
     </section>
   );
 }
