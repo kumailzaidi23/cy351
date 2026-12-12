@@ -63,13 +63,13 @@ export function MerchantPage() {
         <input value={iban} onChange={(e) => setIban(e.target.value)} placeholder="PK36SCBL0000001123456702" />
         <button>Save payout IBAN</button>
       </form>
-      <table>
+      <div className="table-scroll"><table>
         <thead><tr><th>Paid on</th><th>IBAN</th><th className="num">Amount</th></tr></thead>
         <tbody>
           {st?.payouts.map((p) => <tr key={p.id}><td>{new Date(p.createdAt).toLocaleString('en-PK')}</td><td>{p.iban}</td><td className="num">{pkr(p.amount)}</td></tr>)}
           {st?.payouts.length === 0 && <tr><td colSpan={3} className="muted">No payouts yet.</td></tr>}
         </tbody>
-      </table>
+      </table></div>
 
       <h2>Payment links</h2>
       <form className="toolbar" onSubmit={createLink}>
@@ -77,7 +77,7 @@ export function MerchantPage() {
         <input className="small" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="PKR" required />
         <button>Create link</button>
       </form>
-      <table>
+      <div className="table-scroll"><table>
         <thead><tr><th>Link</th><th>Description</th><th className="num">Amount</th><th>Payments</th></tr></thead>
         <tbody>
           {links.map((l) => (
@@ -87,10 +87,10 @@ export function MerchantPage() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
 
       <h2>Payments received</h2>
-      <table>
+      <div className="table-scroll"><table>
         <thead><tr><th>#</th><th>Customer</th><th>For</th><th className="num">Amount</th><th className="num">Refunded</th><th /></tr></thead>
         <tbody>
           {payments.map((p) => (
@@ -103,7 +103,7 @@ export function MerchantPage() {
           ))}
           {payments.length === 0 && <tr><td colSpan={6} className="muted">No payments yet.</td></tr>}
         </tbody>
-      </table>
+      </table></div>
     </section>
   );
 }

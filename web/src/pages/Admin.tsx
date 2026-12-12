@@ -98,19 +98,19 @@ export function AdminPage() {
         <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search users" />
         <button onClick={() => void load()}>Search</button>
       </div>
-      <table>
+      <div className="table-scroll"><table>
         <thead>
           <tr><th>ID</th><th>User</th><th>Role</th><th>Status</th><th>KYC</th><th>Daily limit</th><th className="num">Balance</th><th /></tr>
         </thead>
         <tbody>
           {users.map((u) => <UserRow key={`${u.id}-${u.role}-${u.status}-${u.kycTier}-${u.dailyLimit}`} u={u} onSaved={() => void load()} />)}
         </tbody>
-      </table>
+      </table></div>
 
       <VoucherPanel />
 
       <h2>Audit log</h2>
-      <table>
+      <div className="table-scroll"><table>
         <thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Target</th><th>IP</th></tr></thead>
         <tbody>
           {logs.map((l) => (
@@ -123,7 +123,7 @@ export function AdminPage() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </section>
   );
 }
@@ -164,7 +164,7 @@ function VoucherPanel() {
         <input className="small" title="First N payments" value={form.firstNPayments} onChange={(e) => setForm({ ...form, firstNPayments: e.target.value })} />
         <button onClick={() => void create()}>Create</button>
       </div>
-      <table>
+      <div className="table-scroll"><table>
         <thead><tr><th>Code</th><th>Cashback</th><th>Applies to</th><th>Used</th><th /></tr></thead>
         <tbody>
           {vouchers.map((v) => (
@@ -174,7 +174,7 @@ function VoucherPanel() {
             </tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </>
   );
 }

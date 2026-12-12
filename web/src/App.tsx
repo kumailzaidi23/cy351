@@ -23,7 +23,7 @@ function Layout() {
     <>
       <header className="topbar">
         <span className="brand">Finora</span>
-        <nav>
+        <nav aria-label="Main navigation">
           <NavLink to="/" end>Wallet</NavLink>
           <NavLink to="/send">Send money</NavLink>
           {user.role === 'merchant' && <NavLink to="/merchant">Merchant</NavLink>}

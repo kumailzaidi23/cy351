@@ -54,14 +54,14 @@ export function ProfilePage() {
       </form>
 
       <h2>Recent activity</h2>
-      <table>
+      <div className="table-scroll"><table>
         <thead><tr><th>When</th><th>Event</th><th>IP</th></tr></thead>
         <tbody>
           {activity.map((a) => (
             <tr key={a.id}><td>{new Date(a.createdAt).toLocaleString('en-PK')}</td><td>{a.action}</td><td>{a.ip}</td></tr>
           ))}
         </tbody>
-      </table>
+      </table></div>
     </section>
   );
 }

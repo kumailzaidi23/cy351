@@ -34,16 +34,17 @@ export function LoginPage() {
 
   return (
     <div className="auth-card">
-      <h1>Finora</h1>
-      <p className="muted">Sign in with your mobile number or e-mail.</p>
+      <span className="brand">Finora</span>
+      <h1>Sign in</h1>
+      <p className="muted">Use your mobile number or email.</p>
       <form onSubmit={submit}>
         <label>
           Mobile number or e-mail
-          <input value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="03001234567" required />
+          <input autoComplete="username" value={identifier} onChange={(e) => setIdentifier(e.target.value)} placeholder="03001234567" required />
         </label>
         <label>
           Password
-          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          <input autoComplete="current-password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
         </label>
         {error && <p className="error">{error}</p>}
         <button disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
